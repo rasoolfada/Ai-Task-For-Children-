@@ -1,617 +1,656 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Learning Path</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Task Tracker</title>
 
-    <style>
-        :root {
-            --bg: #0d1117;
-            --panel: #161b22;
-            --border: #30363d;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --green: #3fb950;
-            --blue: #2f81f7;
-        }
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --blue: #2f81f7;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+* {
+  box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Tahoma, Arial, sans-serif;
-        }
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+}
 
-        .container {
-            max-width: 800px;
-            margin: auto;
-        }
+.container {
+  max-width: 800px;
+  margin: auto;
+}
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-        .logo {
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
+.logo {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
 
-        h1 {
-            font-size: 27px;
-            margin: 0 0 10px;
-        }
+h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
 
-        .subtitle {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 2;
-        }
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
 
-        .panel {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 20px;
-        }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
 
-        .hidden {
-            display: none !important;
-        }
+.hidden {
+  display: none !important;
+}
 
-        input[type="text"] {
-            width: 100%;
-            padding: 14px;
-            margin-top: 10px;
-            background: var(--bg);
-            color: white;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-        }
+.name-input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: var(--bg);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
 
-        input[type="text"]:focus {
-            border-color: var(--blue);
-        }
+.name-input:focus {
+  border-color: var(--blue);
+}
 
-        button {
-            background: #238636;
-            color: white;
-            border: 1px solid #2ea043;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: bold;
-            font-family: inherit;
-        }
+button {
+  background: #238636;
+  color: white;
+  border: 1px solid #2ea043;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
 
-        button:hover {
-            background: #2ea043;
-        }
+button:hover {
+  background: #2ea043;
+}
 
-        .start-btn {
-            width: 100%;
-            margin-top: 15px;
-        }
+.start-btn {
+  width: 100%;
+  margin-top: 15px;
+}
 
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 15px;
-            color: var(--muted);
-            font-size: 13px;
-        }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
 
-        .progress {
-            height: 8px;
-            background: #30363d;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-bottom: 25px;
-        }
+.progress {
+  height: 8px;
+  background: #30363d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
 
-        .progress-bar {
-            height: 100%;
-            width: 0%;
-            background: var(--green);
-            transition: width .3s;
-        }
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width .3s;
+}
 
-        .task-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 
-        .task {
-            display: grid;
-            grid-template-columns: 30px 1fr;
-            gap: 12px;
-            padding-bottom: 25px;
-            position: relative;
-        }
+.task {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  padding-bottom: 25px;
+  position: relative;
+}
 
-        .task:last-child {
-            padding-bottom: 0;
-        }
+.task:last-child {
+  padding-bottom: 0;
+}
 
-        .rail {
-            display: flex;
-            justify-content: center;
-            position: relative;
-        }
+.rail {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
 
-        .rail::after {
-            content: "";
-            position: absolute;
-            top: 27px;
-            bottom: -1px;
-            width: 3px;
-            background: #30363d;
-            border-radius: 5px;
-            transition: .3s;
-        }
+.rail::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: -1px;
+  width: 3px;
+  background: #30363d;
+  border-radius: 5px;
+  transition: .3s;
+}
 
-        .task:last-child .rail::after {
-            display: none;
-        }
+.task:last-child .rail::after {
+  display: none;
+}
 
-        .task.completed .rail::after {
-            background: var(--green);
-            box-shadow: 0 0 8px var(--green), 0 0 17px #3fb95088;
-        }
+.task.completed .rail::after {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green), 0 0 17px #3fb95088;
+}
 
-        .node {
-            width: 23px;
-            height: 23px;
-            border: 2px solid #6e7681;
-            border-radius: 50%;
-            background: var(--panel);
-            z-index: 1;
-            display: grid;
-            place-items: center;
-            font-size: 12px;
-            color: transparent;
-            transition: .3s;
-        }
+.node {
+  width: 23px;
+  height: 23px;
+  border: 2px solid #6e7681;
+  border-radius: 50%;
+  background: var(--panel);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: transparent;
+  transition: .3s;
+}
 
-        .task.completed .node {
-            background: var(--green);
-            border-color: var(--green);
-            color: #0d1117;
-        }
+.task.completed .node {
+  background: var(--green);
+  border-color: var(--green);
+  color: #0d1117;
+}
 
-        .task-card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            transition: .2s;
-        }
+.task-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  transition: .2s;
+}
 
-        .task.active .task-card {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 1px #2f81f733;
-        }
+.task.active .task-card {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px #2f81f733;
+}
 
-        .task.locked .task-card {
-            opacity: .4;
-        }
+.task.locked .task-card {
+  opacity: .45;
+}
 
-        .task-title {
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            line-height: 1.8;
-        }
+.task-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
 
-        .task-desc {
-            color: #b1bac4;
-            font-size: 13px;
-            line-height: 2;
-            margin-bottom: 12px;
-        }
+.task-desc {
+  color: #b1bac4;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 12px;
+}
 
-        .task-check {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: var(--muted);
-            font-size: 13px;
-            cursor: pointer;
-        }
+.task-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  width: fit-content;
+  padding: 5px 0;
+}
 
-        .task-check input {
-            width: 17px;
-            height: 17px;
-            accent-color: var(--green);
-            cursor: pointer;
-        }
+.task-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #6e7681;
+  border-radius: 5px;
+  background: #0d1117;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
 
-        .task.completed .task-title {
-            text-decoration: line-through;
-            color: var(--muted);
-        }
+.task-check input:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
 
-        .task.completed .task-desc {
-            color: #7d8590;
-        }
+.task-check input:checked::after {
+  content: "✓";
+  color: #0d1117;
+  font-weight: bold;
+  font-size: 14px;
+}
 
-        .finish {
-            text-align: center;
-            background: #12251a;
-            border: 1px solid #238636;
-            border-radius: 12px;
-            padding: 25px;
-            margin-top: 25px;
-        }
+.task-check input:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
 
-        .finish h2 {
-            color: var(--green);
-        }
+.task.completed .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
 
-        .finish p {
-            line-height: 2;
-        }
+.task.completed .task-desc {
+  color: #7d8590;
+}
 
-        .actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
+.finish {
+  text-align: center;
+  background: #12251a;
+  border: 1px solid #238636;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
 
-        .secondary {
-            background: #21262d;
-            border-color: var(--border);
-        }
+.finish h2 {
+  color: var(--green);
+}
 
-        .note {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 2;
-            margin-top: 20px;
-        }
+.finish p {
+  line-height: 2;
+}
 
-        @media(max-width: 500px) {
-            body {
-                padding: 20px 10px;
-            }
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
 
-            .panel {
-                padding: 15px;
-            }
+.secondary {
+  background: #21262d;
+  border-color: var(--border);
+}
 
-            h1 {
-                font-size: 22px;
-            }
-        }
-    </style>
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <header>
-            <div class="logo">⌘</div>
-            <h1>مسیر یادگیری هوش مصنوعی</h1>
-            <p class="subtitle">
-                چهار مأموریت عملی؛ قدم‌به‌قدم پیش برو و مهارتت را کامل کن.
-            </p>
-        </header>
+<header>
+  <div class="logo">⌘</div>
+  <h1>مسیر یادگیری هوش مصنوعی</h1>
+  <p class="subtitle">
+    چهار مأموریت عملی؛ قدم‌به‌قدم پیش برو و مهارتت را کامل کن.
+  </p>
+</header>
 
-        <section class="panel" id="welcome">
+<section class="panel" id="welcome">
 
-            <label for="studentName">
-                قبل از شروع، نام و نام خانوادگی‌ات را وارد کن:
-            </label>
+  <label for="studentName">
+    قبل از شروع، نام و نام خانوادگی‌ات را وارد کن:
+  </label>
 
-            <input type="text" id="studentName" placeholder="مثلاً: علی رضایی" maxlength="70">
+  <input
+    type="text"
+    id="studentName"
+    class="name-input"
+    placeholder="مثلاً: علی رضایی"
+    maxlength="70"
+  >
 
-            <button class="start-btn" onclick="startTasks()">
-                شروع تمرین‌ها ←
-            </button>
+  <button class="start-btn" id="startBtn">
+    شروع تمرین‌ها ←
+  </button>
 
-            <p class="note">
-                برای رفتن به مرحله بعد، باید تسک قبلی را کامل کنی.
-            </p>
+  <p class="note">
+    تسک‌ها به‌ترتیب فعال می‌شوند. ابتدا باید تسک فعلی را انجام بدهی.
+  </p>
 
-        </section>
+</section>
 
-        <section class="panel hidden" id="workspace">
+<section class="panel hidden" id="workspace">
 
-            <div class="topbar">
-                <span id="studentLabel"></span>
-                <span id="progressText">۰ از ۲۰ تسک</span>
-            </div>
+  <div class="topbar">
+    <span id="studentLabel"></span>
+    <span id="progressText">۰ از ۲۰ تسک</span>
+  </div>
 
-            <div class="progress">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
 
-            <ol class="task-list" id="taskList"></ol>
+  <ol class="task-list" id="taskList"></ol>
 
-            <div class="finish hidden" id="finish">
-                <h2>🎉 آفرین! تمام تسک‌ها را انجام دادی.</h2>
-                <p id="finishMessage"></p>
-                <p>
-                    با پشتکار و دقت، مسیر یادگیری را کامل کردی. موفق باشی! 🌟
-                </p>
+  <div class="finish hidden" id="finish">
+    <h2>🎉 آفرین! تمام تسک‌ها را انجام دادی.</h2>
 
-                <div class="actions">
-                    <button onclick="downloadJSON()">
-                        دریافت فایل نتایج JSON
-                    </button>
+    <p id="finishMessage"></p>
 
-                    <button class="secondary" onclick="location.reload()">
-                        شروع دوباره
-                    </button>
-                </div>
-            </div>
+    <p>
+      با پشتکار و دقت، مسیر یادگیری را کامل کردی. موفق باشی! 🌟
+    </p>
 
-            <p class="note">
-                وضعیت تمرین‌ها در مرورگر ذخیره می‌شود.
-            </p>
+    <div class="actions">
+      <button id="downloadBtn">
+        دریافت فایل نتایج JSON
+      </button>
 
-        </section>
-
+      <button class="secondary" onclick="location.reload()">
+        شروع دوباره
+      </button>
     </div>
+  </div>
 
-    <script>
-        const tasks = [
-            {
-                title: "تمرین ۱: هوش مصنوعی به‌عنوان معلم خصوصی",
-                description: "از هوش مصنوعی بخواه نقش یک معلم را داشته باشد و مفهوم هوش مصنوعی و یادگیری ماشین را به زبان ساده توضیح دهد.",
-                steps: [
-                    "برای هوش مصنوعی نقش معلم تعیین کن.",
-                    "سطح مخاطب و هدف توضیح را مشخص کن.",
-                    "تفاوت هوش مصنوعی و یادگیری ماشین را در قالب جدول بخواه.",
-                    "با یک پرامپت جدید، پاسخ اولیه را بهتر کن.",
-                    "در پایان، ۵ سؤال چهارگزینه‌ای از مطالب بساز."
-                ]
-            },
-            {
-                title: "تمرین ۲: ساخت بسته آموزشی از یک متن",
-                description: "یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی به هوش مصنوعی بده و از آن محتوای آموزشی بساز.",
-                steps: [
-                    "متن را در ۱۰ نکته مهم خلاصه کن.",
-                    "۱۰ سؤال چهارگزینه‌ای همراه پاسخ بساز.",
-                    "۵ فلش‌کارت برای مرور تهیه کن.",
-                    "سه برداشت نادرست احتمالی را مشخص کن.",
-                    "تأکید کن پاسخ‌ها فقط بر اساس متن ارسالی باشند."
-                ]
-            },
-            {
-                title: "تمرین ۳: برنامه‌ریزی مطالعاتی با هوش مصنوعی",
-                description: "برای دانش‌آموزی با ۵ روز فرصت برنامه‌ریزی کن: ریاضی ۴ فصل، علوم ۳ فصل و زبان انگلیسی ۲ درس. روزانه حداکثر ۲ ساعت فرصت دارد و ریاضی برایش دشوارتر است.",
-                steps: [
-                    "یک برنامه مطالعاتی ۵ روزه دریافت کن.",
-                    "زمان استراحت و مرور را در برنامه قرار بده.",
-                    "اعلام کن روز سوم فقط یک ساعت فرصت داری.",
-                    "بخواه برنامه را بدون حذف مباحث اصلاح کند.",
-                    "برای مرور بهتر هر درس، روش پیشنهادی دریافت کن."
-                ]
-            },
-            {
-                title: "تمرین ۴: خبرنگار و پژوهشگر هوشمند",
-                description: "موضوع تحقیق: انرژی خورشیدی بهتر است یا انرژی بادی؟ از هوش مصنوعی برای تحقیق، مقایسه و جمع‌بندی استفاده کن.",
-                steps: [
-                    "پنج سؤال مهم برای شروع تحقیق طراحی کن.",
-                    "دو نوع انرژی را از نظر هزینه، مزایا، محدودیت‌ها و کاربرد مقایسه کن.",
-                    "سه منبع برای مطالعه بیشتر معرفی کن.",
-                    "یک پاراگراف انگلیسی مرتبط را ترجمه و ۵ واژه مهم آن را توضیح بده.",
-                    "یک نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویس و اعتبار منابع را بررسی کن."
-                ]
-            }
-        ];
+</section>
 
-        let student = "";
-        let completed = new Set();
+</div>
 
-        function startTasks() {
-            const nameInput = document.getElementById("studentName");
-            const name = nameInput.value.trim();
+<script>
+const tasks = [
+  {
+    title: "تمرین ۱: هوش مصنوعی به‌عنوان معلم خصوصی",
+    description: "از هوش مصنوعی بخواه نقش یک معلم را داشته باشد و مفهوم هوش مصنوعی و یادگیری ماشین را به زبان ساده توضیح دهد.",
+    steps: [
+      "برای هوش مصنوعی نقش معلم تعیین کن.",
+      "سطح مخاطب و هدف توضیح را مشخص کن.",
+      "تفاوت هوش مصنوعی و یادگیری ماشین را در قالب جدول بخواه.",
+      "با یک پرامپت جدید، پاسخ اولیه را بهتر کن.",
+      "در پایان، ۵ سؤال چهارگزینه‌ای از مطالب بساز."
+    ]
+  },
+  {
+    title: "تمرین ۲: ساخت بسته آموزشی از یک متن",
+    description: "یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی به هوش مصنوعی بده و از آن محتوای آموزشی بساز.",
+    steps: [
+      "متن را در ۱۰ نکته مهم خلاصه کن.",
+      "۱۰ سؤال چهارگزینه‌ای همراه پاسخ بساز.",
+      "۵ فلش‌کارت برای مرور تهیه کن.",
+      "سه برداشت نادرست احتمالی را مشخص کن.",
+      "تأکید کن پاسخ‌ها فقط بر اساس متن ارسالی باشند."
+    ]
+  },
+  {
+    title: "تمرین ۳: برنامه‌ریزی مطالعاتی با هوش مصنوعی",
+    description: "برای دانش‌آموزی با ۵ روز فرصت برنامه‌ریزی کن: ریاضی ۴ فصل، علوم ۳ فصل و زبان انگلیسی ۲ درس. روزانه حداکثر ۲ ساعت فرصت دارد و ریاضی برایش دشوارتر است.",
+    steps: [
+      "یک برنامه مطالعاتی ۵ روزه دریافت کن.",
+      "زمان استراحت و مرور را در برنامه قرار بده.",
+      "اعلام کن روز سوم فقط یک ساعت فرصت داری.",
+      "بخواه برنامه را بدون حذف مباحث اصلاح کند.",
+      "برای مرور بهتر هر درس، روش پیشنهادی دریافت کن."
+    ]
+  },
+  {
+    title: "تمرین ۴: خبرنگار و پژوهشگر هوشمند",
+    description: "موضوع تحقیق: انرژی خورشیدی بهتر است یا انرژی بادی؟ از هوش مصنوعی برای تحقیق، مقایسه و جمع‌بندی استفاده کن.",
+    steps: [
+      "پنج سؤال مهم برای شروع تحقیق طراحی کن.",
+      "دو نوع انرژی را از نظر هزینه، مزایا، محدودیت‌ها و کاربرد مقایسه کن.",
+      "سه منبع برای مطالعه بیشتر معرفی کن.",
+      "یک پاراگراف انگلیسی مرتبط را ترجمه و ۵ واژه مهم آن را توضیح بده.",
+      "یک نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویس و اعتبار منابع را بررسی کن."
+    ]
+  }
+];
 
-            if (!name) {
-                alert("لطفاً ابتدا نام خود را وارد کن.");
-                nameInput.focus();
-                return;
-            }
+let student = "";
+let completed = new Set();
 
-            student = name;
+const welcome = document.getElementById("welcome");
+const workspace = document.getElementById("workspace");
+const taskList = document.getElementById("taskList");
 
-            document.getElementById("welcome").classList.add("hidden");
-            document.getElementById("workspace").classList.remove("hidden");
-            document.getElementById("studentLabel").textContent = "👤 " + student;
+function getAllTasks() {
+  const all = [];
 
-            renderTasks();
-            updateProgress();
-        }
+  tasks.forEach((group, groupIndex) => {
+    group.steps.forEach((step, stepIndex) => {
+      all.push({
+        id: groupIndex * 5 + stepIndex,
+        title: group.title,
+        description: step
+      });
+    });
+  });
 
-        function getAllTasks() {
-            const all = [];
+  return all;
+}
 
-            tasks.forEach((group, groupIndex) => {
-                group.steps.forEach((step, stepIndex) => {
-                    all.push({
-                        id: groupIndex * 5 + stepIndex,
-                        title: group.title,
-                        description: step
-                    });
-                });
-            });
+document.getElementById("startBtn").addEventListener("click", startTasks);
 
-            return all;
-        }
+document.getElementById("studentName").addEventListener("keydown", event => {
+  if (event.key === "Enter") startTasks();
+});
 
-        function renderTasks() {
-            const list = document.getElementById("taskList");
-            const allTasks = getAllTasks();
+function startTasks() {
+  const name = document.getElementById("studentName").value.trim();
 
-            list.innerHTML = "";
+  if (!name) {
+    alert("لطفاً ابتدا نام خود را وارد کن.");
+    return;
+  }
 
-            allTasks.forEach((task, index) => {
-                const isCompleted = completed.has(index);
-                const isUnlocked = index === 0 || completed.has(index - 1);
+  student = name;
 
-                const li = document.createElement("li");
+  welcome.classList.add("hidden");
+  workspace.classList.remove("hidden");
 
-                li.className = "task";
+  document.getElementById("studentLabel").textContent = "👤 " + student;
 
-                if (isCompleted) li.classList.add("completed");
-                if (!isUnlocked) li.classList.add("locked");
-                if (isUnlocked && !isCompleted) li.classList.add("active");
+  renderTasks();
+  updateProgress();
+}
 
-                const rail = document.createElement("div");
-                rail.className = "rail";
+function renderTasks() {
+  taskList.innerHTML = "";
 
-                const node = document.createElement("div");
-                node.className = "node";
-                node.textContent = isCompleted ? "✓" : "";
+  const allTasks = getAllTasks();
 
-                rail.appendChild(node);
+  allTasks.forEach((task, index) => {
+    const isCompleted = completed.has(index);
+    const isUnlocked = index === 0 || completed.has(index - 1);
 
-                const card = document.createElement("div");
-                card.className = "task-card";
+    const li = document.createElement("li");
+    li.className = "task";
 
-                const title = document.createElement("div");
-                title.className = "task-title";
-                title.textContent = task.title;
+    if (isCompleted) li.classList.add("completed");
+    if (!isUnlocked) li.classList.add("locked");
+    if (isUnlocked && !isCompleted) li.classList.add("active");
 
-                const desc = document.createElement("div");
-                desc.className = "task-desc";
+    const rail = document.createElement("div");
+    rail.className = "rail";
 
-                const taskNumber = document.createElement("strong");
-                taskNumber.textContent = "تسک " + (index + 1) + ": ";
+    const node = document.createElement("div");
+    node.className = "node";
+    node.textContent = isCompleted ? "✓" : "";
 
-                desc.appendChild(taskNumber);
-                desc.appendChild(document.createTextNode(task.description));
+    rail.appendChild(node);
 
-                const label = document.createElement("label");
-                label.className = "task-check";
+    const card = document.createElement("div");
+    card.className = "task-card";
 
-                const checkbox = document.createElement("input");
-                checkbox.type = "checkbox";
-                checkbox.checked = isCompleted;
-                checkbox.disabled = isCompleted;
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = task.title;
 
-                checkbox.addEventListener("change", () => {
-                    if (!isUnlocked) {
-                        checkbox.checked = false;
-                        return;
-                    }
+    const desc = document.createElement("div");
+    desc.className = "task-desc";
 
-                    if (checkbox.checked) {
-                        completed.add(index);
-                        saveProgress();
-                        renderTasks();
-                        updateProgress();
-                    }
-                });
+    const number = document.createElement("strong");
+    number.textContent = "تسک " + (index + 1) + ": ";
 
-                const labelText = document.createElement("span");
-                labelText.textContent = isCompleted
-                    ? "این تسک انجام شده است"
-                    : "این تسک را انجام دادم";
+    desc.appendChild(number);
+    desc.appendChild(document.createTextNode(task.description));
 
-                label.appendChild(checkbox);
-                label.appendChild(labelText);
+    const label = document.createElement("label");
+    label.className = "task-check";
 
-                card.appendChild(title);
-                card.appendChild(desc);
-                card.appendChild(label);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = isCompleted;
 
-                li.appendChild(rail);
-                li.appendChild(card);
+    // فقط تسک‌های بعدی قفل هستند.
+    checkbox.disabled = !isUnlocked || isCompleted;
 
-                list.appendChild(li);
-            });
-        }
+    const labelText = document.createElement("span");
+    labelText.textContent = isCompleted
+      ? "این تسک انجام شده است"
+      : "این تسک را انجام دادم";
 
-        function updateProgress() {
-            const total = getAllTasks().length;
-            const done = completed.size;
-            const percent = (done / total) * 100;
+    checkbox.addEventListener("change", function() {
+      if (!isUnlocked || !checkbox.checked) return;
 
-            document.getElementById("progressBar").style.width = percent + "%";
-            document.getElementById("progressText").textContent =
-                done + " از " + total + " تسک انجام شده";
+      completed.add(index);
 
-            if (done === total) {
-                document.getElementById("finish").classList.remove("hidden");
-                document.getElementById("finishMessage").textContent =
-                    "تبریک " + student + "! تمام تمرین‌ها را با موفقیت به پایان رساندی.";
-                saveCompletion();
-            }
-        }
+      saveProgress();
+      renderTasks();
+      updateProgress();
+    });
 
-        function saveProgress() {
-            const data = {
-                student: student,
-                completedTasks: [...completed],
-                lastUpdated: new Date().toISOString()
-            };
+    label.appendChild(checkbox);
+    label.appendChild(labelText);
 
-            localStorage.setItem("aiTaskProgress", JSON.stringify(data));
-        }
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(label);
 
-        function saveCompletion() {
-            const records = JSON.parse(
-                localStorage.getItem("aiTaskCompletions") || "[]"
-            );
+    li.appendChild(rail);
+    li.appendChild(card);
 
-            const alreadySaved = records.some(
-                record => record.name === student
-            );
+    taskList.appendChild(li);
+  });
+}
 
-            if (!alreadySaved) {
-                records.push({
-                    name: student,
-                    completed: true,
-                    completedAt: new Date().toISOString()
-                });
+function updateProgress() {
+  const total = getAllTasks().length;
+  const done = completed.size;
+  const percent = (done / total) * 100;
 
-                localStorage.setItem(
-                    "aiTaskCompletions",
-                    JSON.stringify(records)
-                );
-            }
-        }
+  document.getElementById("progressBar").style.width = percent + "%";
 
-        function downloadJSON() {
-            const records = JSON.parse(
-                localStorage.getItem("aiTaskCompletions") || "[]"
-            );
+  document.getElementById("progressText").textContent =
+    done + " از " + total + " تسک انجام شده";
 
-            const file = new Blob(
-                [JSON.stringify(records, null, 2)],
-                {type: "application/json;charset=utf-8"}
-            );
+  if (done === total) {
+    document.getElementById("finish").classList.remove("hidden");
 
-            const url = URL.createObjectURL(file);
-            const link = document.createElement("a");
+    document.getElementById("finishMessage").textContent =
+      "تبریک " + student + "! تمام تمرین‌ها را با موفقیت به پایان رساندی.";
 
-            link.href = url;
-            link.download = "students-completions.json";
-            link.click();
+    saveCompletion();
+  }
+}
 
-            URL.revokeObjectURL(url);
-        }
-    </script>
+function saveProgress() {
+  localStorage.setItem("aiTaskProgress", JSON.stringify({
+    student: student,
+    completedTasks: [...completed],
+    lastUpdated: new Date().toISOString()
+  }));
+}
+
+function saveCompletion() {
+  const key = "aiTaskCompletions";
+
+  let records = JSON.parse(localStorage.getItem(key) || "[]");
+
+  const alreadySaved = records.some(
+    record => record.name === student
+  );
+
+  if (!alreadySaved) {
+    records.push({
+      name: student,
+      completed: true,
+      completedAt: new Date().toISOString()
+    });
+
+    localStorage.setItem(key, JSON.stringify(records));
+  }
+}
+
+document.getElementById("downloadBtn").addEventListener("click", downloadJSON);
+
+function downloadJSON() {
+  const records = JSON.parse(
+    localStorage.getItem("aiTaskCompletions") || "[]"
+  );
+
+  const blob = new Blob(
+    [JSON.stringify(records, null, 2)],
+    { type: "application/json;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "students-completions.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+</script>
 
 </body>
-
 </html>
