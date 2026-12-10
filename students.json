@@ -5,11 +5,12 @@
       "completedTasks": [
         0,
         1,
-        2
+        2,
+        3
       ],
-      "progress": 15,
+      "progress": 20,
       "finishedAt": null,
-      "updatedAt": "2026-12-10T03:01:29.853Z"
+      "updatedAt": "2026-12-10T03:01:35.818Z"
     }
   }
 }
