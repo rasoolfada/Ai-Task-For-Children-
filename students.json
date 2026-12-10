@@ -17,7 +17,20 @@
       "progress": 50,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:21:45.268Z",
-      "updatedAt": "2026-12-10T03:24:44.951Z"
+      "updatedAt": "2026-12-10T03:42:47.840Z",
+      "completedTaskIds": [
+        "s4-task-01",
+        "s4-task-02",
+        "s4-task-03",
+        "s4-task-04",
+        "s4-task-05",
+        "s4-task-06",
+        "s4-task-07",
+        "s4-task-08",
+        "s4-task-09",
+        "s4-task-10"
+      ],
+      "examResults": {}
     },
     "khaled007": {
       "name": "خالد راهنما",
@@ -25,7 +38,9 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:22:33.209Z",
-      "updatedAt": "2026-12-10T03:22:33.209Z"
+      "updatedAt": "2026-12-10T03:22:33.209Z",
+      "completedTaskIds": [],
+      "examResults": {}
     },
     "taha007": {
       "name": "طاها رهبر",
@@ -33,7 +48,9 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:22:48.220Z",
-      "updatedAt": "2026-12-10T03:22:48.220Z"
+      "updatedAt": "2026-12-10T03:22:48.220Z",
+      "completedTaskIds": [],
+      "examResults": {}
     },
     "reza007": {
       "name": "رضا خدیور",
@@ -41,7 +58,9 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:23:28.282Z",
-      "updatedAt": "2026-12-10T03:23:28.282Z"
+      "updatedAt": "2026-12-10T03:23:28.282Z",
+      "completedTaskIds": [],
+      "examResults": {}
     }
   }
 }
