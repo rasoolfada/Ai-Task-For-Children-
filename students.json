@@ -1,0 +1,13 @@
+{
+  "students": {
+    "khaled": {
+      "name": "خالد",
+      "completedTasks": [
+        0
+      ],
+      "progress": 5,
+      "finishedAt": null,
+      "updatedAt": "2026-12-10T03:01:25.337Z"
+    }
+  }
+}
