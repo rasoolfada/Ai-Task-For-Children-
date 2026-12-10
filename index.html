@@ -4,653 +4,636 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Task Tracker</title>
-
+<title>AI Learning Tasks</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --bg: #0d1117;
-  --panel: #161b22;
-  --border: #30363d;
-  --text: #e6edf3;
-  --muted: #8b949e;
-  --green: #3fb950;
-  --blue: #2f81f7;
+  --bg:#0d1117;
+  --panel:#161b22;
+  --panel2:#21262d;
+  --border:#30363d;
+  --text:#e6edf3;
+  --muted:#8b949e;
+  --green:#3fb950;
+  --blue:#2f81f7;
+  --purple:#a371f7;
+  --red:#f85149;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Vazirmatn',sans-serif;min-height:100vh;
 }
-
-body {
-  margin: 0;
-  padding: 30px 15px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Tahoma, Arial, sans-serif;
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  border-bottom:1px solid var(--border);
+  padding:16px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;flex-wrap:wrap;
+  background:#010409;
 }
-
-.container {
-  max-width: 800px;
-  margin: auto;
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--green);color:#071b0c;
+  display:grid;place-items:center;font-size:22px;font-weight:900;
 }
-
-header {
-  text-align: center;
-  margin-bottom: 30px;
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.header-actions{display:flex;gap:8px;align-items:center}
+button{
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--panel2);color:var(--text);
+  padding:9px 15px;transition:.2s;
 }
-
-.logo {
-  font-size: 40px;
-  margin-bottom: 10px;
+button:hover{filter:brightness(1.2)}
+button.primary{background:#238636;border-color:#238636;color:white}
+button.blue{background:#1f6feb;border-color:#1f6feb;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{width:min(1000px,92%);margin:35px auto 70px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:24px;margin-bottom:18px;
 }
-
-h1 {
-  font-size: 27px;
-  margin: 0 0 10px;
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(23px,4vw,34px)}
+h2{font-size:21px}
+h3{font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.center{text-align:center}
+.login-box{max-width:440px;margin:65px auto}
+.login-box .logo{margin:0 auto 18px;width:55px;height:55px;font-size:28px}
+input{
+  width:100%;padding:12px 14px;border-radius:8px;
+  border:1px solid var(--border);background:var(--bg);
+  color:var(--text);outline:none;margin:8px 0 15px;
 }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2;
+input:focus{border-color:var(--blue)}
+label{font-size:14px;color:var(--muted)}
+.error{color:var(--red);font-size:13px;min-height:20px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress-track{
+  height:10px;background:var(--panel2);border-radius:20px;
+  overflow:hidden;margin:15px 0 8px;
 }
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 20px;
+.progress-fill{
+  height:100%;width:0;background:var(--green);
+  border-radius:20px;transition:width .3s;
 }
-
-.hidden {
-  display: none !important;
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{
+  padding:15px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:10px;text-align:center;
 }
-
-.name-input {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  background: var(--bg);
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 15px;
-  outline: none;
+.stat strong{display:block;font-size:25px;margin-bottom:3px}
+.exercise{
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 0;overflow:hidden;background:#0d1117;
 }
-
-.name-input:focus {
-  border-color: var(--blue);
+.exercise-title{
+  padding:16px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;background:var(--panel2);
 }
-
-button {
-  background: #238636;
-  color: white;
-  border: 1px solid #2ea043;
-  padding: 12px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-  font-weight: bold;
-  font-family: inherit;
+.exercise-title h3{margin:0}
+.exercise-content{padding:10px 16px}
+.task{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 5px;border-bottom:1px solid #21262d;
+  line-height:1.9;font-size:14px;
 }
-
-button:hover {
-  background: #2ea043;
+.task:last-child{border:0}
+.task input{
+  width:18px;height:18px;flex-shrink:0;
+  margin:7px 0 0;accent-color:var(--green);
 }
-
-.start-btn {
-  width: 100%;
-  margin-top: 15px;
+.task.locked{opacity:.35}
+.task.done .task-text{text-decoration:line-through;color:var(--muted)}
+.tag{
+  font-size:11px;padding:4px 9px;border-radius:20px;
+  background:#21262d;color:var(--muted);white-space:nowrap;
 }
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 15px;
-  color: var(--muted);
-  font-size: 13px;
+.tag.done{background:#173b25;color:#56d364}
+.notice{
+  padding:13px 15px;border:1px solid var(--border);
+  border-radius:9px;color:var(--muted);font-size:13px;
+  line-height:1.9;margin:15px 0;
 }
-
-.progress {
-  height: 8px;
-  background: #30363d;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 25px;
+.success{
+  border-color:#238636;background:#102719;
+  color:#56d364;padding:20px;border-radius:10px;text-align:center;
 }
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--green);
-  transition: width .3s;
-}
-
-.task-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.task {
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 12px;
-  padding-bottom: 25px;
-  position: relative;
-}
-
-.task:last-child {
-  padding-bottom: 0;
-}
-
-.rail {
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-
-.rail::after {
-  content: "";
-  position: absolute;
-  top: 27px;
-  bottom: -1px;
-  width: 3px;
-  background: #30363d;
-  border-radius: 5px;
-  transition: .3s;
-}
-
-.task:last-child .rail::after {
-  display: none;
-}
-
-.task.completed .rail::after {
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green), 0 0 17px #3fb95088;
-}
-
-.node {
-  width: 23px;
-  height: 23px;
-  border: 2px solid #6e7681;
-  border-radius: 50%;
-  background: var(--panel);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  color: transparent;
-  transition: .3s;
-}
-
-.task.completed .node {
-  background: var(--green);
-  border-color: var(--green);
-  color: #0d1117;
-}
-
-.task-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-  transition: .2s;
-}
-
-.task.active .task-card {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 1px #2f81f733;
-}
-
-.task.locked .task-card {
-  opacity: .45;
-}
-
-.task-title {
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 10px;
-  line-height: 1.8;
-}
-
-.task-desc {
-  color: #b1bac4;
-  font-size: 13px;
-  line-height: 2;
-  margin-bottom: 12px;
-}
-
-.task-check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  cursor: pointer;
-  width: fit-content;
-  padding: 5px 0;
-}
-
-.task-check input {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  margin: 0;
-  border: 2px solid #6e7681;
-  border-radius: 5px;
-  background: #0d1117;
-  cursor: pointer;
-  display: grid;
-  place-content: center;
-}
-
-.task-check input:checked {
-  background: var(--green);
-  border-color: var(--green);
-}
-
-.task-check input:checked::after {
-  content: "✓";
-  color: #0d1117;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.task-check input:disabled {
-  cursor: not-allowed;
-  opacity: .5;
-}
-
-.task.completed .task-title {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.task.completed .task-desc {
-  color: #7d8590;
-}
-
-.finish {
-  text-align: center;
-  background: #12251a;
-  border: 1px solid #238636;
-  border-radius: 12px;
-  padding: 25px;
-  margin-top: 25px;
-}
-
-.finish h2 {
-  color: var(--green);
-}
-
-.finish p {
-  line-height: 2;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.secondary {
-  background: #21262d;
-  border-color: var(--border);
-}
-
-.note {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 2;
-  margin-top: 20px;
-}
-
-@media(max-width: 500px) {
-  body {
-    padding: 20px 10px;
-  }
-
-  .panel {
-    padding: 15px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
+.hidden{display:none!important}
+.student-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.student-top h2{margin-bottom:4px}
+.teacher-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.student-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px}
+.student-card h3{margin-bottom:5px}
+.bar-row{margin:13px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar{height:9px;background:#30363d;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green);border-radius:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 9px;text-align:right;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){
+  .card{padding:17px}
+  .stats{grid-template-columns:1fr 1fr}
+  .teacher-grid{grid-template-columns:1fr}
+  header{padding:13px 4%}
+  main{margin-top:20px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
 <header>
-  <div class="logo">⌘</div>
-  <h1>مسیر یادگیری هوش مصنوعی</h1>
-  <p class="subtitle">
-    چهار مأموریت عملی؛ قدم‌به‌قدم پیش برو و مهارتت را کامل کن.
-  </p>
-</header>
-
-<section class="panel" id="welcome">
-
-  <label for="studentName">
-    قبل از شروع، نام و نام خانوادگی‌ات را وارد کن:
-  </label>
-
-  <input
-    type="text"
-    id="studentName"
-    class="name-input"
-    placeholder="مثلاً: علی رضایی"
-    maxlength="70"
-  >
-
-  <button class="start-btn" id="startBtn">
-    شروع تمرین‌ها ←
-  </button>
-
-  <p class="note">
-    تسک‌ها به‌ترتیب فعال می‌شوند. ابتدا باید تسک فعلی را انجام بدهی.
-  </p>
-
-</section>
-
-<section class="panel hidden" id="workspace">
-
-  <div class="topbar">
-    <span id="studentLabel"></span>
-    <span id="progressText">۰ از ۲۰ تسک</span>
-  </div>
-
-  <div class="progress">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-
-  <ol class="task-list" id="taskList"></ol>
-
-  <div class="finish hidden" id="finish">
-    <h2>🎉 آفرین! تمام تسک‌ها را انجام دادی.</h2>
-
-    <p id="finishMessage"></p>
-
-    <p>
-      با پشتکار و دقت، مسیر یادگیری را کامل کردی. موفق باشی! 🌟
-    </p>
-
-    <div class="actions">
-      <button id="downloadBtn">
-        دریافت فایل نتایج JSON
-      </button>
-
-      <button class="secondary" onclick="location.reload()">
-        شروع دوباره
-      </button>
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      AI Learning Tasks
+      <small>تمرین‌های عملی هوش مصنوعی</small>
     </div>
   </div>
+  <div class="header-actions">
+    <button id="teacherBtn" onclick="showTeacherLogin()">پنل معلم</button>
+    <button id="logoutBtn" class="hidden" onclick="logout()">خروج</button>
+  </div>
+</header>
 
-</section>
+<main>
 
-</div>
+  <!-- ورود دانش آموز -->
+  <section id="loginSection" class="card login-box center">
+    <div class="logo">AI</div>
+    <h1>به دنیای یادگیری AI خوش آمدی!</h1>
+    <p class="muted">برای شروع تمرین‌ها، کد اختصاصی خودت را وارد کن.</p>
+    <label for="studentCode">کد دانش‌آموزی</label>
+    <input id="studentCode" placeholder="کد خود را وارد کن" autocomplete="off">
+    <button class="primary" style="width:100%" onclick="studentLogin()">شروع یادگیری</button>
+    <p id="loginError" class="error"></p>
+  </section>
+
+  <!-- بخش دانش آموز -->
+  <section id="studentSection" class="hidden">
+    <div class="card">
+      <div class="student-top">
+        <div>
+          <h2>سلام <span id="studentName"></span> 👋</h2>
+          <p class="muted small">قدم‌به‌قدم تمرین‌ها را انجام بده.</p>
+        </div>
+        <span class="tag">دانش‌آموز</span>
+      </div>
+      <div class="progress-head">
+        <span class="muted small">پیشرفت کلی</span>
+        <strong id="progressPercent">۰٪</strong>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="stats">
+        <div class="stat"><strong id="doneCount">۰</strong><span class="muted small">انجام‌شده</span></div>
+        <div class="stat"><strong>۲۰</strong><span class="muted small">مجموع تمرین‌ها</span></div>
+        <div class="stat"><strong id="remainingCount">۲۰</strong><span class="muted small">باقی‌مانده</span></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>روش انجام تمرین‌ها:</strong>
+      تمرین‌ها به ترتیب باز می‌شوند. ابتدا هر مرحله را کامل انجام بده و سپس تیک آن را بزن تا مرحله بعدی فعال شود.
+    </div>
+
+    <div id="exerciseList"></div>
+
+    <div id="finishedMessage" class="success hidden">
+      <h2>🎉 تبریک! تمام تمرین‌ها را انجام دادی.</h2>
+      <p>۲۰ تمرین با موفقیت تکمیل شد. بهت تبریک می‌گیم!</p>
+    </div>
+
+    <p id="saveStatus" class="muted small center">آماده ذخیره‌سازی</p>
+  </section>
+
+  <!-- ورود معلم -->
+  <section id="teacherLoginSection" class="card login-box center hidden">
+    <h2>ورود به پنل معلم</h2>
+    <p class="muted">اطلاعات ورود را وارد کن.</p>
+    <label>نام کاربری</label>
+    <input id="adminUser" placeholder="نام کاربری">
+    <label>رمز عبور</label>
+    <input id="adminPass" type="password" placeholder="رمز عبور">
+    <button class="blue" style="width:100%" onclick="teacherLogin()">ورود به پنل</button>
+    <p id="teacherError" class="error"></p>
+    <button onclick="backToLogin()">بازگشت</button>
+  </section>
+
+  <!-- پنل معلم -->
+  <section id="teacherSection" class="hidden">
+    <div class="card">
+      <div class="student-top">
+        <div>
+          <h2>پنل مدیریت معلم</h2>
+          <p class="muted small">گزارش عملکرد دانش‌آموزان</p>
+        </div>
+        <button class="blue" onclick="loadTeacherData()">به‌روزرسانی اطلاعات</button>
+      </div>
+      <div class="notice">اطلاعات این بخش از فایل students.json در مخزن GitHub دریافت می‌شود.</div>
+      <p id="teacherStatus" class="muted small">در حال دریافت اطلاعات...</p>
+    </div>
+
+    <div class="card">
+      <h2>نمودار پیشرفت دانش‌آموزان</h2>
+      <div id="teacherCharts" class="teacher-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>جدول گزارش عملکرد</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نام دانش‌آموز</th>
+              <th>تمرین‌های انجام‌شده</th>
+              <th>پیشرفت</th>
+              <th>وضعیت</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>AI Learning Tasks · پروژه تمرین عملی هوش مصنوعی</footer>
 
 <script>
-const tasks = [
+const API_URL = "https://snowy-sound-4768.rasoolfadakar1382.workers.dev";
+
+const STUDENTS = {
+  parisa: "پریسا",
+  khaled: "خالد",
+  reza: "رضا",
+  taha: "طه"
+};
+
+const exercises = [
   {
-    title: "تمرین ۱: هوش مصنوعی به‌عنوان معلم خصوصی",
-    description: "از هوش مصنوعی بخواه نقش یک معلم را داشته باشد و مفهوم هوش مصنوعی و یادگیری ماشین را به زبان ساده توضیح دهد.",
-    steps: [
-      "برای هوش مصنوعی نقش معلم تعیین کن.",
-      "سطح مخاطب و هدف توضیح را مشخص کن.",
-      "تفاوت هوش مصنوعی و یادگیری ماشین را در قالب جدول بخواه.",
-      "با یک پرامپت جدید، پاسخ اولیه را بهتر کن.",
-      "در پایان، ۵ سؤال چهارگزینه‌ای از مطالب بساز."
+    title: "تمرین اول: هوش مصنوعی به‌عنوان معلم خصوصی",
+    tasks: [
+      "از هوش مصنوعی بخواه مفهوم هوش مصنوعی و یادگیری ماشین را برای یک دانش‌آموز توضیح دهد.",
+      "در پرامپت خود نقش هوش مصنوعی، مخاطب و هدف را مشخص کن.",
+      "از هوش مصنوعی بخواه تفاوت هوش مصنوعی و یادگیری ماشین را در قالب جدول مقایسه کند.",
+      "پرامپت خود را دقیق‌تر کن و نتیجه جدید را با پاسخ قبلی مقایسه کن.",
+      "از هوش مصنوعی بخواه ۵ سؤال چهارگزینه‌ای از مطالب گفته‌شده طراحی کند."
     ]
   },
   {
-    title: "تمرین ۲: ساخت بسته آموزشی از یک متن",
-    description: "یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی به هوش مصنوعی بده و از آن محتوای آموزشی بساز.",
-    steps: [
-      "متن را در ۱۰ نکته مهم خلاصه کن.",
-      "۱۰ سؤال چهارگزینه‌ای همراه پاسخ بساز.",
-      "۵ فلش‌کارت برای مرور تهیه کن.",
-      "سه برداشت نادرست احتمالی را مشخص کن.",
-      "تأکید کن پاسخ‌ها فقط بر اساس متن ارسالی باشند."
+    title: "تمرین دوم: ساخت بسته آموزشی از یک متن",
+    tasks: [
+      "یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی به هوش مصنوعی بده.",
+      "از هوش مصنوعی بخواه متن را در قالب ۱۰ نکته مهم خلاصه کند.",
+      "از آن بخواه ۱۰ سؤال چهارگزینه‌ای همراه با پاسخ طراحی کند.",
+      "۵ فلش‌کارت آموزشی از متن بساز.",
+      "از هوش مصنوعی بخواه ۳ تصور اشتباه رایج درباره موضوع را مشخص کند؛ پاسخ‌ها باید فقط از متن داده‌شده باشند."
     ]
   },
   {
-    title: "تمرین ۳: برنامه‌ریزی مطالعاتی با هوش مصنوعی",
-    description: "برای دانش‌آموزی با ۵ روز فرصت برنامه‌ریزی کن: ریاضی ۴ فصل، علوم ۳ فصل و زبان انگلیسی ۲ درس. روزانه حداکثر ۲ ساعت فرصت دارد و ریاضی برایش دشوارتر است.",
-    steps: [
-      "یک برنامه مطالعاتی ۵ روزه دریافت کن.",
-      "زمان استراحت و مرور را در برنامه قرار بده.",
-      "اعلام کن روز سوم فقط یک ساعت فرصت داری.",
-      "بخواه برنامه را بدون حذف مباحث اصلاح کند.",
-      "برای مرور بهتر هر درس، روش پیشنهادی دریافت کن."
+    title: "تمرین سوم: برنامه‌ریزی برای مطالعه",
+    tasks: [
+      "از هوش مصنوعی بخواه برای ۵ روز برنامه مطالعه طراحی کند: ریاضی ۴ فصل، علوم ۳ فصل و انگلیسی ۲ درس.",
+      "به آن بگو روزانه حداکثر ۲ ساعت زمان داری و ریاضی برایت دشوارتر است.",
+      "از هوش مصنوعی بخواه در برنامه زمان استراحت و مرور هم قرار دهد.",
+      "شرایط را تغییر بده: روز سوم فقط یک ساعت فرصت مطالعه داری. بخواه برنامه را اصلاح کند.",
+      "از آن بخواه بدون حذف هیچ مبحثی برنامه جدیدی ارائه کند و روش‌های مرور را پیشنهاد دهد."
     ]
   },
   {
-    title: "تمرین ۴: خبرنگار و پژوهشگر هوشمند",
-    description: "موضوع تحقیق: انرژی خورشیدی بهتر است یا انرژی بادی؟ از هوش مصنوعی برای تحقیق، مقایسه و جمع‌بندی استفاده کن.",
-    steps: [
-      "پنج سؤال مهم برای شروع تحقیق طراحی کن.",
-      "دو نوع انرژی را از نظر هزینه، مزایا، محدودیت‌ها و کاربرد مقایسه کن.",
-      "سه منبع برای مطالعه بیشتر معرفی کن.",
-      "یک پاراگراف انگلیسی مرتبط را ترجمه و ۵ واژه مهم آن را توضیح بده.",
-      "یک نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویس و اعتبار منابع را بررسی کن."
+    title: "تمرین چهارم: خبرنگار و پژوهشگر هوش مصنوعی",
+    tasks: [
+      "از هوش مصنوعی بخواه انرژی خورشیدی و بادی را با یکدیگر مقایسه کند.",
+      "از آن بخواه ۵ سؤال پژوهشی درباره این دو نوع انرژی طراحی کند.",
+      "هزینه، مزایا، محدودیت‌ها و کاربردهای هر دو را در قالب جدول مقایسه کن.",
+      "از هوش مصنوعی بخواه ۳ منبع برای مطالعه بیشتر معرفی کند و یک پاراگراف انگلیسی مرتبط را ترجمه کند.",
+      "از آن بخواه ۵ واژه انگلیسی را توضیح دهد و یک نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویسد؛ منابع را نیز بررسی کن."
     ]
   }
 ];
 
-let student = "";
-let completed = new Set();
+let currentCode = null;
+let completedTasks = [];
+let saving = false;
 
-const welcome = document.getElementById("welcome");
-const workspace = document.getElementById("workspace");
-const taskList = document.getElementById("taskList");
+const $ = id => document.getElementById(id);
 
-function getAllTasks() {
-  const all = [];
+function showOnly(sectionId) {
+  [
+    "loginSection",
+    "studentSection",
+    "teacherLoginSection",
+    "teacherSection"
+  ].forEach(id => $(id).classList.add("hidden"));
 
-  tasks.forEach((group, groupIndex) => {
-    group.steps.forEach((step, stepIndex) => {
-      all.push({
-        id: groupIndex * 5 + stepIndex,
-        title: group.title,
-        description: step
-      });
-    });
-  });
-
-  return all;
+  $(sectionId).classList.remove("hidden");
 }
 
-document.getElementById("startBtn").addEventListener("click", startTasks);
+function setLoggedIn(value) {
+  $("logoutBtn").classList.toggle("hidden", !value);
+  $("teacherBtn").classList.toggle("hidden", value);
+}
 
-document.getElementById("studentName").addEventListener("keydown", event => {
-  if (event.key === "Enter") startTasks();
-});
+function backToLogin() {
+  showOnly("loginSection");
+  setLoggedIn(false);
+}
 
-function startTasks() {
-  const name = document.getElementById("studentName").value.trim();
+function logout() {
+  currentCode = null;
+  completedTasks = [];
+  setLoggedIn(false);
+  showOnly("loginSection");
+}
 
-  if (!name) {
-    alert("لطفاً ابتدا نام خود را وارد کن.");
+async function studentLogin() {
+  const code = $("studentCode").value.trim().toLowerCase();
+  $("loginError").textContent = "";
+
+  if (!STUDENTS[code]) {
+    $("loginError").textContent = "کد واردشده معتبر نیست.";
     return;
   }
 
-  student = name;
+  $("loginError").textContent = "در حال دریافت اطلاعات...";
 
-  welcome.classList.add("hidden");
-  workspace.classList.remove("hidden");
+  try {
+    const response = await fetch(
+      `${API_URL}/progress?code=${encodeURIComponent(code)}`
+    );
 
-  document.getElementById("studentLabel").textContent = "👤 " + student;
+    if (!response.ok) throw new Error("دریافت اطلاعات ناموفق بود.");
 
-  renderTasks();
-  updateProgress();
+    const data = await response.json();
+
+    currentCode = code;
+    completedTasks = Array.isArray(data.completedTasks)
+      ? data.completedTasks
+      : [];
+
+    // فقط یک دنباله پیوسته از شماره تمرین‌ها پذیرفته می‌شود.
+    completedTasks = completedTasks.filter((task, index) => task === index);
+
+    showOnly("studentSection");
+    setLoggedIn(true);
+    $("studentName").textContent = STUDENTS[code];
+    renderTasks();
+    updateProgress();
+  } catch (error) {
+    $("loginError").textContent =
+      "ارتباط با سرور برقرار نشد. اتصال اینترنت و Worker را بررسی کن.";
+  }
 }
 
 function renderTasks() {
-  taskList.innerHTML = "";
+  const container = $("exerciseList");
+  container.innerHTML = "";
 
-  const allTasks = getAllTasks();
-
-  allTasks.forEach((task, index) => {
-    const isCompleted = completed.has(index);
-    const isUnlocked = index === 0 || completed.has(index - 1);
-
-    const li = document.createElement("li");
-    li.className = "task";
-
-    if (isCompleted) li.classList.add("completed");
-    if (!isUnlocked) li.classList.add("locked");
-    if (isUnlocked && !isCompleted) li.classList.add("active");
-
-    const rail = document.createElement("div");
-    rail.className = "rail";
-
-    const node = document.createElement("div");
-    node.className = "node";
-    node.textContent = isCompleted ? "✓" : "";
-
-    rail.appendChild(node);
-
+  exercises.forEach((exercise, exerciseIndex) => {
     const card = document.createElement("div");
-    card.className = "task-card";
+    card.className = "exercise";
 
     const title = document.createElement("div");
-    title.className = "task-title";
-    title.textContent = task.title;
+    title.className = "exercise-title";
 
-    const desc = document.createElement("div");
-    desc.className = "task-desc";
+    const heading = document.createElement("h3");
+    heading.textContent = exercise.title;
 
-    const number = document.createElement("strong");
-    number.textContent = "تسک " + (index + 1) + ": ";
+    const count = document.createElement("span");
+    count.className = "tag";
+    const start = exerciseIndex * 5;
+    const finishedInExercise = completedTasks.filter(
+      task => task >= start && task < start + 5
+    ).length;
+    count.textContent = `${finishedInExercise} از ۵`;
 
-    desc.appendChild(number);
-    desc.appendChild(document.createTextNode(task.description));
+    title.append(heading, count);
 
-    const label = document.createElement("label");
-    label.className = "task-check";
+    const content = document.createElement("div");
+    content.className = "exercise-content";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = isCompleted;
+    exercise.tasks.forEach((taskText, taskIndex) => {
+      const globalIndex = exerciseIndex * 5 + taskIndex;
+      const isDone = completedTasks.includes(globalIndex);
+      const isUnlocked =
+        globalIndex === 0 || completedTasks.includes(globalIndex - 1);
 
-    // فقط تسک‌های بعدی قفل هستند.
-    checkbox.disabled = !isUnlocked || isCompleted;
+      const row = document.createElement("label");
+      row.className = "task";
+      if (isDone) row.classList.add("done");
+      if (!isUnlocked) row.classList.add("locked");
 
-    const labelText = document.createElement("span");
-    labelText.textContent = isCompleted
-      ? "این تسک انجام شده است"
-      : "این تسک را انجام دادم";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = isDone;
+      checkbox.disabled = !isUnlocked || saving;
 
-    checkbox.addEventListener("change", function() {
-      if (!isUnlocked || !checkbox.checked) return;
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+          completeTask(globalIndex);
+        }
+      });
 
-      completed.add(index);
+      const text = document.createElement("span");
+      text.className = "task-text";
+      text.textContent = taskText;
 
-      saveProgress();
-      renderTasks();
-      updateProgress();
+      row.append(checkbox, text);
+      content.appendChild(row);
     });
 
-    label.appendChild(checkbox);
-    label.appendChild(labelText);
-
-    card.appendChild(title);
-    card.appendChild(desc);
-    card.appendChild(label);
-
-    li.appendChild(rail);
-    li.appendChild(card);
-
-    taskList.appendChild(li);
+    card.append(title, content);
+    container.appendChild(card);
   });
 }
 
-function updateProgress() {
-  const total = getAllTasks().length;
-  const done = completed.size;
-  const percent = (done / total) * 100;
+async function completeTask(index) {
+  if (saving || index !== completedTasks.length) return;
 
-  document.getElementById("progressBar").style.width = percent + "%";
+  completedTasks.push(index);
+  renderTasks();
+  updateProgress();
 
-  document.getElementById("progressText").textContent =
-    done + " از " + total + " تسک انجام شده";
+  saving = true;
+  $("saveStatus").textContent = "در حال ذخیره پیشرفت در GitHub...";
 
-  if (done === total) {
-    document.getElementById("finish").classList.remove("hidden");
+  // تا پایان ذخیره، از تغییر دوباره وضعیت جلوگیری می‌کنیم.
+  renderTasks();
 
-    document.getElementById("finishMessage").textContent =
-      "تبریک " + student + "! تمام تمرین‌ها را با موفقیت به پایان رساندی.";
-
-    saveCompletion();
-  }
-}
-
-function saveProgress() {
-  localStorage.setItem("aiTaskProgress", JSON.stringify({
-    student: student,
-    completedTasks: [...completed],
-    lastUpdated: new Date().toISOString()
-  }));
-}
-
-function saveCompletion() {
-  const key = "aiTaskCompletions";
-
-  let records = JSON.parse(localStorage.getItem(key) || "[]");
-
-  const alreadySaved = records.some(
-    record => record.name === student
-  );
-
-  if (!alreadySaved) {
-    records.push({
-      name: student,
-      completed: true,
-      completedAt: new Date().toISOString()
+  try {
+    const response = await fetch(`${API_URL}/progress`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        code: currentCode,
+        completedTasks
+      })
     });
 
-    localStorage.setItem(key, JSON.stringify(records));
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "ذخیره‌سازی انجام نشد.");
+    }
+
+    $("saveStatus").textContent = "پیشرفت با موفقیت ذخیره شد ✓";
+  } catch (error) {
+    // اگر ذخیره ناموفق بود، تیک آخر را برمی‌گردانیم.
+    completedTasks.pop();
+    $("saveStatus").textContent =
+      "ذخیره‌سازی ناموفق بود. دوباره تلاش کن.";
+    updateProgress();
+  } finally {
+    saving = false;
+    renderTasks();
   }
 }
 
-document.getElementById("downloadBtn").addEventListener("click", downloadJSON);
+function updateProgress() {
+  const done = completedTasks.length;
+  const percent = Math.round(done / 20 * 100);
 
-function downloadJSON() {
-  const records = JSON.parse(
-    localStorage.getItem("aiTaskCompletions") || "[]"
-  );
+  $("progressPercent").textContent = `${percent}٪`;
+  $("progressFill").style.width = `${percent}%`;
+  $("doneCount").textContent = done;
+  $("remainingCount").textContent = 20 - done;
 
-  const blob = new Blob(
-    [JSON.stringify(records, null, 2)],
-    { type: "application/json;charset=utf-8" }
-  );
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "students-completions.json";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(url);
+  $("finishedMessage").classList.toggle("hidden", done !== 20);
 }
-</script>
 
+// پنل معلم
+function showTeacherLogin() {
+  showOnly("teacherLoginSection");
+  setLoggedIn(false);
+}
+
+function teacherLogin() {
+  const username = $("adminUser").value;
+  const password = $("adminPass").value;
+
+  if (username !== "admin" || password !== "admin") {
+    $("teacherError").textContent = "نام کاربری یا رمز عبور اشتباه است.";
+    return;
+  }
+
+  $("teacherError").textContent = "";
+  showOnly("teacherSection");
+  setLoggedIn(true);
+  loadTeacherData();
+}
+
+async function loadTeacherData() {
+  $("teacherStatus").textContent = "در حال دریافت اطلاعات از GitHub...";
+
+  try {
+    const response = await fetch(`${API_URL}/students`, {
+      headers: {
+        "Authorization": "Basic " + btoa("admin:admin")
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("دریافت اطلاعات ناموفق بود.");
+    }
+
+    const result = await response.json();
+    const students = result.students || {};
+
+    renderTeacherData(students);
+    $("teacherStatus").textContent = "اطلاعات با موفقیت دریافت شد ✓";
+  } catch (error) {
+    $("teacherStatus").textContent =
+      "خطا در دریافت اطلاعات. تنظیمات Worker و GitHub را بررسی کن.";
+  }
+}
+
+function renderTeacherData(students) {
+  const charts = $("teacherCharts");
+  const table = $("teacherTable");
+
+  charts.innerHTML = "";
+  table.innerHTML = "";
+
+  Object.entries(STUDENTS).forEach(([code, name]) => {
+    const data = students[code] || {};
+    const completed = Array.isArray(data.completedTasks)
+      ? data.completedTasks.length
+      : 0;
+    const progress = Math.round(completed / 20 * 100);
+
+    const card = document.createElement("div");
+    card.className = "student-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+
+    const sub = document.createElement("p");
+    sub.className = "muted small";
+    sub.textContent = `${completed} تمرین از ۲۰ تمرین`;
+
+    const barRow = document.createElement("div");
+    barRow.className = "bar-row";
+
+    const label = document.createElement("div");
+    label.className = "bar-label";
+
+    const labelText = document.createElement("span");
+    labelText.textContent = "میزان پیشرفت";
+
+    const percent = document.createElement("strong");
+    percent.textContent = `${progress}٪`;
+
+    label.append(labelText, percent);
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+
+    const fill = document.createElement("span");
+    fill.style.width = `${progress}%`;
+
+    bar.appendChild(fill);
+    barRow.append(label, bar);
+    card.append(heading, sub, barRow);
+    charts.appendChild(card);
+
+    const tr = document.createElement("tr");
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = name;
+
+    const countCell = document.createElement("td");
+    countCell.textContent = `${completed} / 20`;
+
+    const progressCell = document.createElement("td");
+    progressCell.textContent = `${progress}٪`;
+
+    const statusCell = document.createElement("td");
+    statusCell.textContent = completed === 20
+      ? "تکمیل شده ✓"
+      : completed === 0
+        ? "شروع نشده"
+        : "در حال انجام";
+
+    tr.append(nameCell, countCell, progressCell, statusCell);
+    table.appendChild(tr);
+  });
+}
+
+// ورود با کلید Enter
+$("studentCode").addEventListener("keydown", event => {
+  if (event.key === "Enter") studentLogin();
+});
+$("adminPass").addEventListener("keydown", event => {
+  if (event.key === "Enter") teacherLogin();
+});
+</script>
 </body>
 </html>
