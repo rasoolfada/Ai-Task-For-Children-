@@ -24,6 +24,88 @@
       --yellow: #d29922;
     }
 
+    #intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1117;
+  color: white;
+  text-align: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-content {
+  animation: introAppear 1s ease;
+}
+    .site-footer {
+  margin-top: 50px;
+  padding: 25px 15px;
+  text-align: center;
+  border-top: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.site-footer strong {
+  color: #58a6ff;
+}
+
+.intro-logo {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: #238636;
+  font-size: 32px;
+  font-weight: bold;
+  box-shadow: 0 0 35px #23863666;
+}
+
+.intro-content h1 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.intro-content p {
+  color: #8b949e;
+}
+
+.intro-loader {
+  width: 35px;
+  height: 35px;
+  margin: 30px auto 0;
+  border: 3px solid #30363d;
+  border-top-color: #2ea043;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
     * {
       box-sizing: border-box;
     }
@@ -776,6 +858,14 @@
   // =====================================
   // تنظیمات
   // =====================================
+
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      document.getElementById("intro")?.classList.add("hide");
+    }, 1800);
+  });
+
 
   const API_URL =
     "https://snowy-sound-4768.rasoolfadakar1382.workers.dev";
@@ -1889,5 +1979,18 @@
   }
 </script>
 
+  <footer class="site-footer">
+  <p>© ۱۴۰۵ تمامی حقوق این وب‌سایت محفوظ است.</p>
+  <p>طراحی و توسعه: <strong>Rasool Fada</strong></p>
+</footer>
+
 </body>
+  <div id="intro">
+  <div class="intro-content">
+    <div class="intro-logo">AI</div>
+    <h1>به دنیای یادگیری هوشمند خوش آمدید</h1>
+    <p>با هوش مصنوعی، هوشمندانه‌تر یاد بگیر!</p>
+    <div class="intro-loader"></div>
+  </div>
+</div>
 </html>
