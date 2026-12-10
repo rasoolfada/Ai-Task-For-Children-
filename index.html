@@ -1,1075 +1,1893 @@
 
-const OWNER = "rasoolfada";
-const REPO = "Ai-Task-For-Children-";
-const BRANCH = "main";
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آکادمی هوش مصنوعی</title>
 
-const FILES = {
-  students: "students.json",
-  exercises: "exercises.json",
-  exams: "exams.json",
-  messages: "messages.json"
-};
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization"
-};
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "") || "/";
-    const method = request.method;
-
-    if (method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel2: #1c232d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #238636;
+      --green2: #2ea043;
+      --blue: #1f6feb;
+      --red: #da3633;
+      --yellow: #d29922;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 16px;
+      color: white;
+      background: var(--green);
+      transition: .2s;
+    }
+
+    button:hover {
+      filter: brightness(1.15);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #30363d;
+    }
+
+    button.blue {
+      background: var(--blue);
+    }
+
+    button.danger {
+      background: var(--red);
+    }
+
+    button.warning {
+      background: #9e6a03;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1100px, 94%);
+      margin: auto;
+      padding: 30px 0 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: #58a6ff;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      font-size: 13px;
+    }
+
+    .login-box {
+      max-width: 430px;
+      margin: 75px auto;
+      text-align: center;
+    }
+
+    .login-box input {
+      margin: 10px 0;
+    }
+
+    .login-box button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      color: #c9d1d9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 5px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #30363d;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green2);
+      transition: width .3s;
+    }
+
+    .exercise-card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+
+    .exercise-card h3 {
+      margin-top: 0;
+    }
+
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 10px;
+      border-top: 1px solid var(--border);
+      line-height: 1.8;
+    }
+
+    .task input {
+      width: 19px;
+      height: 19px;
+      margin-top: 5px;
+      accent-color: var(--green2);
+      flex-shrink: 0;
+    }
+
+    .task.locked {
+      opacity: .4;
+    }
+
+    .task.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .save-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 5;
+      background: #161b22ed;
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .message {
+      padding: 12px 15px;
+      border-radius: 9px;
+      margin: 12px 0;
+      line-height: 1.8;
+    }
+
+    .message.success {
+      background: #12351f;
+      border: 1px solid #238636;
+    }
+
+    .message.error {
+      background: #3b1717;
+      border: 1px solid #da3633;
+    }
+
+    .message.info {
+      background: #13243b;
+      border: 1px solid #1f6feb;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 45px 15px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .empty .heart {
+      font-size: 35px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab.active {
+      background: var(--blue);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 570px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    td button {
+      margin: 3px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .request-card, .exam-card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .request-card p {
+      white-space: pre-wrap;
+      line-height: 1.9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: #30363d;
+      margin-right: 5px;
+    }
+
+    .badge.green {
+      background: #12351f;
+      color: #7ee787;
+    }
+
+    .badge.yellow {
+      background: #3b2b0d;
+      color: #e3b341;
+    }
+
+    .badge.blue {
+      background: #13243b;
+      color: #79c0ff;
+    }
+
+    .loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid #555;
+      border-top-color: #58a6ff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .question {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 13px;
+    }
+
+    .option {
+      display: flex;
+      gap: 10px;
+      padding: 9px;
+      cursor: pointer;
+      line-height: 1.7;
+    }
+
+    .option input {
+      width: auto;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 40px;
+    }
+
+    @media(max-width:600px) {
+      .container {
+        padding-top: 18px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .save-bar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .save-bar button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="topbar">
+    <div class="brand">AI <span>Learning</span> Tasks</div>
+    <div id="topStatus" class="muted small">آموزش هوش مصنوعی</div>
+  </header>
+
+  <div id="globalMessage"></div>
+
+  <!-- صفحه انتخاب ورود -->
+  <section id="homeScreen">
+    <div class="login-box panel">
+      <h2>به آکادمی خوش آمدی 👋</h2>
+      <p class="muted">برای ادامه، نوع ورود خودت را انتخاب کن.</p>
+
+      <button onclick="showScreen('studentLogin')">
+        ورود دانش‌آموز
+      </button>
+
+      <button class="secondary" onclick="showScreen('adminLogin')">
+        ورود معلم
+      </button>
+    </div>
+  </section>
+
+  <!-- ورود دانش‌آموز -->
+  <section id="studentLogin" class="hidden">
+    <div class="login-box panel">
+      <h2>ورود دانش‌آموز</h2>
+      <p class="muted">کد دانش‌آموزی خودت را وارد کن.</p>
+
+      <input id="studentCode" placeholder="مثلاً parisa" autocomplete="off">
+
+      <button id="studentLoginBtn" onclick="studentLogin()">
+        ورود به حساب
+      </button>
+
+      <button class="secondary" onclick="showScreen('homeScreen')">
+        بازگشت
+      </button>
+
+      <div id="studentLoginStatus"></div>
+    </div>
+  </section>
+
+  <!-- ورود مدیر -->
+  <section id="adminLogin" class="hidden">
+    <div class="login-box panel">
+      <h2>ورود معلم</h2>
+
+      <input id="adminUsername" placeholder="نام کاربری">
+      <input id="adminPassword" type="password" placeholder="رمز عبور">
+
+      <button id="adminLoginBtn" onclick="adminLogin()">
+        ورود به پنل مدیریت
+      </button>
+
+      <button class="secondary" onclick="showScreen('homeScreen')">
+        بازگشت
+      </button>
+
+      <div id="adminLoginStatus"></div>
+    </div>
+  </section>
+
+  <!-- پنل دانش‌آموز -->
+  <section id="studentDashboard" class="hidden">
+
+    <div class="topbar">
+      <div>
+        <h2 id="studentWelcome">سلام!</h2>
+        <p class="muted small">به مسیر یادگیری خودت ادامه بده.</p>
+      </div>
+      <button class="secondary" onclick="logout()">خروج</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="muted small">نام دانش‌آموز</span>
+        <strong id="studentNameStat">-</strong>
+      </div>
+      <div class="stat">
+        <span class="muted small">تمرین‌های تکمیل‌شده</span>
+        <strong id="completedStat">0</strong>
+      </div>
+      <div class="stat">
+        <span class="muted small">کل تمرین‌ها</span>
+        <strong id="totalStat">0</strong>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>پیشرفت من</h3>
+      <div id="progressText" class="muted small">۰ درصد</div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="topbar">
+        <div>
+          <h3>تمرین‌های من 📚</h3>
+          <p class="muted small">تمرین‌ها را انجام بده و در پایان تغییرات را ثبت کن.</p>
+        </div>
+        <span id="exerciseLoading"></span>
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <div id="saveArea" class="save-bar hidden">
+        <div>
+          <strong id="pendingText">تغییر ذخیره‌نشده داری.</strong>
+          <div class="muted small">برای ثبت پیشرفت، دکمه را بزن.</div>
+        </div>
+        <button id="saveProgressBtn" onclick="saveProgress()">
+          ثبت تغییرات
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>آزمون‌های من 📝</h3>
+      <div id="examList">
+        <div class="muted">در حال دریافت آزمون‌ها...</div>
+      </div>
+      <div id="examArea"></div>
+    </div>
+
+    <div class="panel">
+      <h3>ارتباط با معلم 💬</h3>
+      <p class="muted small">
+        اگر سؤال، مشکل یا درخواستی داری، از این قسمت برای معلم پیام بفرست.
+      </p>
+
+      <textarea id="studentMessage" dir="rtl"
+        placeholder="پیامت را اینجا بنویس..."
+        style="min-height:110px;text-align:right;font-family:inherit"></textarea>
+
+      <div class="actions">
+        <button id="sendMessageBtn" onclick="sendStudentMessage()">
+          ارسال درخواست
+        </button>
+        <span id="messageStatus" class="muted small"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- پنل ادمین -->
+  <section id="adminDashboard" class="hidden">
+
+    <div class="topbar">
+      <div>
+        <h2>پنل مدیریت معلم 🎓</h2>
+        <p class="muted small">مدیریت دانش‌آموزها، تمرین‌ها، آزمون‌ها و درخواست‌ها</p>
+      </div>
+      <button class="secondary" onclick="logout()">خروج</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="openTab('studentsTab',this)">دانش‌آموزها</button>
+      <button class="tab" onclick="openTab('exercisesTab',this)">مدیریت تمرین‌ها</button>
+      <button class="tab" onclick="openTab('examsTab',this)">مدیریت آزمون‌ها</button>
+      <button class="tab" onclick="openTab('messagesTab',this)">درخواست‌ها</button>
+      <button class="tab" onclick="openTab('resultsTab',this)">نتایج آزمون</button>
+    </div>
+
+    <!-- مدیریت دانش‌آموزها -->
+    <div id="studentsTab" class="tab-content active">
+
+      <div class="panel">
+        <h3>افزودن دانش‌آموز جدید</h3>
+
+        <div class="form-group">
+          <label>نام دانش‌آموز</label>
+          <input id="newStudentName" placeholder="مثلاً پارسا احمدی">
+        </div>
+
+        <div class="form-group">
+          <label>کد دانش‌آموزی</label>
+          <input id="newStudentCode" placeholder="مثلاً parsa">
+        </div>
+
+        <button id="addStudentBtn" onclick="addStudent()">
+          افزودن دانش‌آموز
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="topbar">
+          <h3>فهرست دانش‌آموزها</h3>
+          <button class="secondary" onclick="loadStudents()">بروزرسانی</button>
+        </div>
+
+        <div id="studentsLoading"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام</th>
+                <th>کد</th>
+                <th>تمرین تکمیل‌شده</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- مدیریت تمرین‌ها -->
+    <div id="exercisesTab" class="tab-content">
+      <div class="panel">
+        <h3>مدیریت تمرین‌های داینامیک</h3>
+        <p class="muted small">
+          JSON تمرین‌ها را وارد کن. با ذخیره، نسخه قبلی جایگزین می‌شود.
+        </p>
+
+        <div class="form-group">
+          <label>فایل JSON تمرین‌ها</label>
+          <input type="file" id="exerciseFile" accept=".json,application/json"
+            onchange="loadExerciseFile(event)">
+        </div>
+
+        <div class="form-group">
+          <label>کد JSON</label>
+          <textarea id="exerciseJson" spellcheck="false"
+            placeholder='{"title":"تمرین‌های جلسه اول","description":"","exercises":[]}'></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="secondary" onclick="loadExercisesForAdmin()">
+            دریافت JSON فعلی
+          </button>
+          <button id="saveExercisesBtn" onclick="publishExercises()">
+            ذخیره و انتشار تمرین‌ها
+          </button>
+        </div>
+
+        <div id="exerciseAdminStatus"></div>
+      </div>
+    </div>
+
+    <!-- مدیریت آزمون‌ها -->
+    <div id="examsTab" class="tab-content">
+      <div class="panel">
+        <h3>افزودن آزمون جدید</h3>
+        <p class="muted small">
+          فایل JSON آزمون را انتخاب کن یا کد آن را وارد کن.
+        </p>
+
+        <div class="form-group">
+          <label>انتخاب فایل JSON</label>
+          <input type="file" id="examFile" accept=".json,application/json"
+            onchange="loadExamFile(event)">
+        </div>
+
+        <div class="form-group">
+          <label>کد JSON آزمون</label>
+          <textarea id="examJson" spellcheck="false"
+            placeholder='{"title":"آزمون جلسه اول","questions":[]}'></textarea>
+        </div>
+
+        <button id="addExamBtn" onclick="addExam()">ثبت آزمون</button>
+        <div id="examAdminStatus"></div>
+      </div>
+
+      <div class="panel">
+        <div class="topbar">
+          <h3>آزمون‌های ثبت‌شده</h3>
+          <button class="secondary" onclick="loadAdminExams()">بروزرسانی</button>
+        </div>
+        <div id="adminExamList"></div>
+      </div>
+    </div>
+
+    <!-- درخواست‌ها -->
+    <div id="messagesTab" class="tab-content">
+      <div class="panel">
+        <div class="topbar">
+          <h3>درخواست‌های دانش‌آموزان 💬</h3>
+          <button class="secondary" onclick="loadMessages()">بروزرسانی</button>
+        </div>
+        <div id="messagesLoading"></div>
+        <div id="messagesList"></div>
+      </div>
+    </div>
+
+    <!-- نتایج -->
+    <div id="resultsTab" class="tab-content">
+      <div class="panel">
+        <div class="topbar">
+          <h3>نتایج آزمون‌ها</h3>
+          <button class="secondary" onclick="loadResults()">بروزرسانی</button>
+        </div>
+        <div id="resultsLoading"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>دانش‌آموز</th>
+                <th>آزمون</th>
+                <th>نمره</th>
+                <th>درصد</th>
+                <th>تاریخ</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    AI Learning Tasks · سامانه آموزش و تمرین هوش مصنوعی
+  </footer>
+</div>
+
+<script>
+  // =====================================
+  // تنظیمات
+  // =====================================
+
+  const API_URL =
+    "https://snowy-sound-4768.rasoolfadakar1382.workers.dev";
+
+  let currentStudent = null;
+  let adminCredentials = null;
+
+  let exercises = [];
+  let savedTaskIds = new Set();
+  let pendingTaskIds = new Set();
+
+  let currentExam = null;
+
+  // =====================================
+  // ابزارهای عمومی
+  // =====================================
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function showMessage(message, type = "info", target = "globalMessage") {
+    const element = document.getElementById(target);
+
+    element.innerHTML = `
+      <div class="message ${type}">
+        ${escapeHTML(message)}
+      </div>
+    `;
+
+    if (target === "globalMessage") {
+      setTimeout(() => {
+        element.innerHTML = "";
+      }, 5000);
+    }
+  }
+
+  function setLoading(buttonId, loading, text = "در حال انجام...") {
+    const button = document.getElementById(buttonId);
+    if (!button) return;
+
+    if (loading) {
+      button.dataset.oldText = button.textContent;
+      button.disabled = true;
+      button.innerHTML = `
+        <span class="loader">
+          <span class="spinner"></span>
+          ${escapeHTML(text)}
+        </span>
+      `;
+    } else {
+      button.disabled = false;
+      button.textContent = button.dataset.oldText || "انجام";
+    }
+  }
+
+  function setLoadingText(elementId, loading, text = "در حال دریافت اطلاعات...") {
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
+    element.innerHTML = loading
+      ? `<span class="loader"><span class="spinner"></span>${escapeHTML(text)}</span>`
+      : "";
+  }
+
+  async function api(path, options = {}, admin = false) {
+    const headers = {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    };
+
+    if (admin) {
+      if (!adminCredentials) {
+        throw new Error("ابتدا وارد حساب معلم شوید.");
+      }
+
+      headers.Authorization = "Basic " + btoa(
+        unescape(encodeURIComponent(
+          adminCredentials.username + ":" + adminCredentials.password
+        ))
+      );
+    }
+
+    const response = await fetch(API_URL + path, {
+      ...options,
+      headers
+    });
+
+    let data;
 
     try {
-      // وضعیت Worker
-      if (path === "/" && method === "GET") {
-        return json({
-          success: true,
-          message: "AI Learning Tasks Worker is running"
-        });
-      }
+      data = await response.json();
+    } catch {
+      throw new Error("پاسخ سرور قابل خواندن نیست.");
+    }
 
-      // ورود مدیر
-      if (path === "/admin/login" && method === "POST") {
-        const credentials = getCredentials(request);
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || data.message || "درخواست ناموفق بود.");
+    }
 
-        if (
-          !credentials ||
-          credentials.username !== env.ADMIN_USERNAME ||
-          credentials.password !== env.ADMIN_PASSWORD
-        ) {
-          return error("نام کاربری یا رمز عبور اشتباه است.", 401);
-        }
+    return data;
+  }
 
-        return json({
-          success: true,
-          message: "ورود موفقیت‌آمیز بود."
-        });
-      }
+  function showScreen(screenId) {
+    const screens = [
+      "homeScreen",
+      "studentLogin",
+      "adminLogin",
+      "studentDashboard",
+      "adminDashboard"
+    ];
 
-      // محافظت از تمام مسیرهای مدیریت
-      if (path.startsWith("/admin/")) {
-        const credentials = getCredentials(request);
+    screens.forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
 
-        if (
-          !credentials ||
-          credentials.username !== env.ADMIN_USERNAME ||
-          credentials.password !== env.ADMIN_PASSWORD
-        ) {
-          return error("دسترسی غیرمجاز است.", 401);
-        }
-      }
+    document.getElementById(screenId).classList.remove("hidden");
+    document.getElementById("globalMessage").innerHTML = "";
+  }
 
-      // -------------------------
-      // دریافت و ذخیره اطلاعات
-      // -------------------------
+  function logout() {
+    currentStudent = null;
+    adminCredentials = null;
+    exercises = [];
+    savedTaskIds = new Set();
+    pendingTaskIds = new Set();
+    currentExam = null;
 
-      // دریافت تمرین‌های منتشرشده
-      if (path === "/exercises" && method === "GET") {
-        const data = await readStore(env, FILES.exercises, {
-          title: "",
-          description: "",
-          exercises: [],
-          published: false
-        });
+    document.getElementById("adminPassword").value = "";
+    document.getElementById("studentCode").value = "";
 
-        if (!data.published) {
-          return json({
-            success: true,
-            hasExercises: false,
-            exercises: [],
-            message: "فعلاً تمرینی منتشر نشده است."
-          });
-        }
+    showScreen("homeScreen");
+  }
 
-        return json({
-          success: true,
-          hasExercises: Array.isArray(data.exercises) && data.exercises.length > 0,
-          title: data.title || "",
-          description: data.description || "",
-          exercises: data.exercises || []
-        });
-      }
+  function openTab(tabId, button) {
+    document.querySelectorAll(".tab-content").forEach(tab => {
+      tab.classList.remove("active");
+    });
 
-      // دریافت اطلاعات تمرین در پنل ادمین
-      if (path === "/admin/exercises" && method === "GET") {
-        const data = await readStore(env, FILES.exercises, {
-          title: "",
-          description: "",
-          exercises: [],
-          published: false
-        });
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
 
-        return json({ success: true, data });
-      }
+    document.getElementById(tabId).classList.add("active");
+    button.classList.add("active");
 
-      // ثبت یا جایگزینی JSON تمرین‌ها
-      if (path === "/admin/exercises" && method === "PUT") {
-        const body = await getBody(request);
+    if (tabId === "studentsTab") loadStudents();
+    if (tabId === "exercisesTab") loadExercisesForAdmin();
+    if (tabId === "examsTab") loadAdminExams();
+    if (tabId === "messagesTab") loadMessages();
+    if (tabId === "resultsTab") loadResults();
+  }
 
-        const validation = validateExercises(body);
+  // =====================================
+  // ورود دانش‌آموز
+  // =====================================
 
-        if (!validation.valid) {
-          return error(validation.message, 400);
-        }
+  async function studentLogin() {
+    const code = document.getElementById("studentCode").value
+      .trim().toLowerCase();
 
-        const data = {
-          title: body.title.trim(),
-          description: body.description || "",
-          exercises: body.exercises,
-          published: body.published !== false,
-          updatedAt: new Date().toISOString()
-        };
+    if (!code) {
+      showMessage("کد دانش‌آموزی را وارد کن.", "error", "studentLoginStatus");
+      return;
+    }
 
-        await saveStore(env, FILES.exercises, data);
+    setLoading("studentLoginBtn", true, "در حال ورود...");
 
-        return json({
-          success: true,
-          message: "تمرین‌ها با موفقیت ذخیره شدند.",
-          data
-        });
-      }
-
-      // -------------------------
-      // دانش‌آموزها
-      // -------------------------
-
-      // دریافت پیشرفت دانش‌آموز
-      if (path === "/progress" && method === "GET") {
-        const code = normalizeCode(url.searchParams.get("code"));
-
-        if (!validCode(code)) {
-          return error("کد دانش‌آموز معتبر نیست.", 400);
-        }
-
-        const store = await readStudents(env);
-        const student = store.students[code];
-
-        if (!student) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        return json({
-          success: true,
-          student: {
-            code,
-            name: student.name,
-            completedTaskIds: student.completedTaskIds || [],
-            examResults: student.examResults || {}
-          }
-        });
-      }
-
-      // ذخیره یک‌جای تغییرات تمرین دانش‌آموز
-      if (path === "/progress" && method === "POST") {
-        const body = await getBody(request);
-        const code = normalizeCode(body.code);
-
-        if (!validCode(code)) {
-          return error("کد دانش‌آموز معتبر نیست.", 400);
-        }
-
-        if (!Array.isArray(body.completedTaskIds)) {
-          return error("لیست تمرین‌های تکمیل‌شده معتبر نیست.", 400);
-        }
-
-        const store = await readStudents(env);
-        const student = store.students[code];
-
-        if (!student) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        const exerciseData = await readStore(env, FILES.exercises, {
-          exercises: [],
-          published: false
-        });
-
-        const validTaskIds = getAllTaskIds(exerciseData.exercises || []);
-        const uniqueIds = [...new Set(body.completedTaskIds)];
-
-        if (
-          uniqueIds.some(
-            id => typeof id !== "string" || !validTaskIds.has(id)
-          )
-        ) {
-          return error("شناسه یکی از تمرین‌ها معتبر نیست.", 400);
-        }
-
-        student.completedTaskIds = uniqueIds;
-        student.updatedAt = new Date().toISOString();
-
-        await saveStudents(env, store);
-
-        return json({
-          success: true,
-          message: "تغییرات با موفقیت ذخیره شد.",
-          completedTaskIds: student.completedTaskIds
-        });
-      }
-
-      // دریافت فهرست دانش‌آموزها برای مدیر
-      if (path === "/admin/students" && method === "GET") {
-        const store = await readStudents(env);
-
-        return json({
-          success: true,
-          students: Object.entries(store.students).map(([code, student]) => ({
-            code,
-            name: student.name,
-            completedTaskIds: student.completedTaskIds || [],
-            examResults: student.examResults || {}
-          }))
-        });
-      }
-
-      // افزودن دانش‌آموز
-      if (path === "/admin/students" && method === "POST") {
-        const body = await getBody(request);
-        const code = normalizeCode(body.code);
-        const name = typeof body.name === "string" ? body.name.trim() : "";
-
-        if (!validCode(code)) {
-          return error("کد دانش‌آموز باید شامل حروف انگلیسی، عدد، خط تیره یا زیرخط باشد.", 400);
-        }
-
-        if (!name || name.length > 80) {
-          return error("نام دانش‌آموز معتبر نیست.", 400);
-        }
-
-        const store = await readStudents(env);
-
-        if (store.students[code]) {
-          return error("این کد دانش‌آموز قبلاً ثبت شده است.", 409);
-        }
-
-        store.students[code] = {
-          name,
-          completedTaskIds: [],
-          examResults: {},
-          createdAt: new Date().toISOString()
-        };
-
-        await saveStudents(env, store);
-
-        return json({
-          success: true,
-          message: "دانش‌آموز اضافه شد."
-        });
-      }
-
-      // ویرایش یا حذف دانش‌آموز
-      const studentMatch = path.match(/^\/admin\/students\/([a-z0-9_-]+)$/);
-
-      if (studentMatch) {
-        const code = studentMatch[1];
-        const store = await readStudents(env);
-
-        if (!store.students[code]) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        if (method === "PATCH") {
-          const body = await getBody(request);
-          const newName = typeof body.name === "string" ? body.name.trim() : "";
-          const newCode = body.code !== undefined
-            ? normalizeCode(body.code)
-            : code;
-
-          if (body.name !== undefined && (!newName || newName.length > 80)) {
-            return error("نام جدید معتبر نیست.", 400);
-          }
-
-          if (body.code !== undefined && !validCode(newCode)) {
-            return error("کد جدید معتبر نیست.", 400);
-          }
-
-          if (newCode !== code && store.students[newCode]) {
-            return error("این کد قبلاً استفاده شده است.", 409);
-          }
-
-          const student = store.students[code];
-
-          if (body.name !== undefined) {
-            student.name = newName;
-          }
-
-          if (newCode !== code) {
-            store.students[newCode] = student;
-            delete store.students[code];
-          }
-
-          await saveStudents(env, store);
-
-          return json({
-            success: true,
-            message: "اطلاعات دانش‌آموز ویرایش شد."
-          });
-        }
-
-        if (method === "DELETE") {
-          delete store.students[code];
-          await saveStudents(env, store);
-
-          return json({
-            success: true,
-            message: "دانش‌آموز حذف شد."
-          });
-        }
-      }
-
-      // ویرایش دستی پیشرفت دانش‌آموز
-      const progressMatch = path.match(
-        /^\/admin\/students\/([a-z0-9_-]+)\/progress$/
+    try {
+      const data = await api(
+        "/progress?code=" + encodeURIComponent(code)
       );
 
-      if (progressMatch && method === "PUT") {
-        const code = progressMatch[1];
-        const body = await getBody(request);
+      currentStudent = {
+        code,
+        name: data.student.name
+      };
 
-        if (!Array.isArray(body.completedTaskIds)) {
-          return error("لیست تمرین‌ها معتبر نیست.", 400);
-        }
+      savedTaskIds = new Set(data.student.completedTaskIds || []);
+      pendingTaskIds = new Set(savedTaskIds);
 
-        const exerciseData = await readStore(env, FILES.exercises, {
-          exercises: []
-        });
+      document.getElementById("studentWelcome").textContent =
+        "سلام " + currentStudent.name + " 👋";
 
-        const validTaskIds = getAllTaskIds(exerciseData.exercises || []);
-        const uniqueIds = [...new Set(body.completedTaskIds)];
+      document.getElementById("studentNameStat").textContent =
+        currentStudent.name;
 
-        if (
-          uniqueIds.some(
-            id => typeof id !== "string" || !validTaskIds.has(id)
-          )
-        ) {
-          return error("شناسه تمرین نامعتبر است.", 400);
-        }
+      showScreen("studentDashboard");
 
-        const store = await readStudents(env);
+      await loadExercisesForStudent();
+      await loadStudentExams();
 
-        if (!store.students[code]) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        store.students[code].completedTaskIds = uniqueIds;
-        store.students[code].updatedAt = new Date().toISOString();
-
-        await saveStudents(env, store);
-
-        return json({
-          success: true,
-          message: "پیشرفت دانش‌آموز به‌روزرسانی شد."
-        });
-      }
-
-      // -------------------------
-      // درخواست‌ها و پیام‌ها
-      // -------------------------
-
-      // ارسال درخواست از طرف دانش‌آموز
-      if (path === "/messages" && method === "POST") {
-        const body = await getBody(request);
-        const code = normalizeCode(body.code);
-        const message = typeof body.message === "string"
-          ? body.message.trim()
-          : "";
-
-        if (!validCode(code)) {
-          return error("کد دانش‌آموز معتبر نیست.", 400);
-        }
-
-        if (!message || message.length > 2000) {
-          return error("متن پیام باید بین ۱ تا ۲۰۰۰ کاراکتر باشد.", 400);
-        }
-
-        const students = await readStudents(env);
-        const student = students.students[code];
-
-        if (!student) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        const store = await readStore(env, FILES.messages, {
-          messages: []
-        });
-
-        const newMessage = {
-          id: crypto.randomUUID(),
-          code,
-          studentName: student.name,
-          message,
-          status: "unread",
-          createdAt: new Date().toISOString()
-        };
-
-        store.messages.unshift(newMessage);
-
-        await saveStore(env, FILES.messages, store);
-
-        return json({
-          success: true,
-          message: "درخواست شما برای معلم ارسال شد."
-        });
-      }
-
-      // مشاهده درخواست‌ها در پنل مدیر
-      if (path === "/admin/messages" && method === "GET") {
-        const store = await readStore(env, FILES.messages, {
-          messages: []
-        });
-
-        return json({
-          success: true,
-          messages: store.messages || []
-        });
-      }
-
-      // تغییر وضعیت یا حذف درخواست
-      const messageMatch = path.match(
-        /^\/admin\/messages\/([a-zA-Z0-9_-]+)$/
-      );
-
-      if (messageMatch) {
-        const id = messageMatch[1];
-        const store = await readStore(env, FILES.messages, {
-          messages: []
-        });
-
-        const index = store.messages.findIndex(item => item.id === id);
-
-        if (index === -1) {
-          return error("درخواست پیدا نشد.", 404);
-        }
-
-        if (method === "PATCH") {
-          const body = await getBody(request);
-
-          if (!["unread", "read", "replied"].includes(body.status)) {
-            return error("وضعیت درخواست معتبر نیست.", 400);
-          }
-
-          store.messages[index].status = body.status;
-          await saveStore(env, FILES.messages, store);
-
-          return json({
-            success: true,
-            message: "وضعیت درخواست تغییر کرد."
-          });
-        }
-
-        if (method === "DELETE") {
-          store.messages.splice(index, 1);
-          await saveStore(env, FILES.messages, store);
-
-          return json({
-            success: true,
-            message: "درخواست حذف شد."
-          });
-        }
-      }
-
-      // -------------------------
-      // آزمون‌ها
-      // -------------------------
-
-      // دریافت فهرست آزمون‌های منتشرشده
-      if (path === "/exams" && method === "GET") {
-        const store = await readExams(env);
-
-        const exams = store.exams
-          .filter(exam => exam.published)
-          .map(exam => ({
-            id: exam.id,
-            title: exam.title,
-            description: exam.description,
-            questionCount: exam.questions.length
-          }));
-
-        return json({ success: true, exams });
-      }
-
-      // دریافت سؤالات آزمون بدون پاسخ صحیح
-      const examMatch = path.match(/^\/exams\/([a-zA-Z0-9_-]+)$/);
-
-      if (examMatch && method === "GET") {
-        const store = await readExams(env);
-        const exam = store.exams.find(
-          item => item.id === examMatch[1] && item.published
-        );
-
-        if (!exam) {
-          return error("آزمون پیدا نشد.", 404);
-        }
-
-        return json({
-          success: true,
-          exam: {
-            id: exam.id,
-            title: exam.title,
-            description: exam.description,
-            questions: exam.questions.map(question => ({
-              id: question.id,
-              text: question.text,
-              options: question.options
-            }))
-          }
-        });
-      }
-
-      // ارسال پاسخ‌های آزمون و محاسبه نمره
-      if (path === "/exam/submit" && method === "POST") {
-        const body = await getBody(request);
-        const code = normalizeCode(body.code);
-
-        if (!validCode(code)) {
-          return error("کد دانش‌آموز معتبر نیست.", 400);
-        }
-
-        const students = await readStudents(env);
-        const student = students.students[code];
-
-        if (!student) {
-          return error("دانش‌آموز پیدا نشد.", 404);
-        }
-
-        const store = await readExams(env);
-        const exam = store.exams.find(
-          item => item.id === body.examId && item.published
-        );
-
-        if (!exam) {
-          return error("آزمون پیدا نشد.", 404);
-        }
-
-        if (!body.answers || typeof body.answers !== "object") {
-          return error("پاسخ‌های آزمون معتبر نیستند.", 400);
-        }
-
-        let score = 0;
-
-        for (const question of exam.questions) {
-          const answer = body.answers[question.id];
-
-          if (
-            Number.isInteger(answer) &&
-            answer === question.answer
-          ) {
-            score++;
-          }
-        }
-
-        const total = exam.questions.length;
-        const percentage = total > 0
-          ? Math.round((score / total) * 100)
-          : 0;
-
-        const result = {
-          id: crypto.randomUUID(),
-          examId: exam.id,
-          examTitle: exam.title,
-          studentCode: code,
-          studentName: student.name,
-          score,
-          total,
-          percentage,
-          submittedAt: new Date().toISOString()
-        };
-
-        store.results.unshift(result);
-
-        // فقط آخرین نتیجه هر دانش‌آموز برای هر آزمون نگهداری می‌شود
-        store.results = store.results.filter(
-          (item, index, array) =>
-            item.examId !== exam.id ||
-            item.studentCode !== code ||
-            index === array.findIndex(
-              other =>
-                other.examId === exam.id &&
-                other.studentCode === code
-            )
-        );
-
-        student.examResults = student.examResults || {};
-        student.examResults[exam.id] = {
-          score,
-          total,
-          percentage,
-          submittedAt: result.submittedAt
-        };
-
-        await saveStudents(env, students);
-        await saveStore(env, FILES.exams, store);
-
-        return json({
-          success: true,
-          result: {
-            score,
-            total,
-            percentage
-          }
-        });
-      }
-
-      // دریافت آزمون‌ها در پنل مدیر
-      if (path === "/admin/exams" && method === "GET") {
-        const store = await readExams(env);
-
-        return json({
-          success: true,
-          exams: store.exams
-        });
-      }
-
-      // افزودن آزمون جدید
-      if (path === "/admin/exams" && method === "POST") {
-        const body = await getBody(request);
-        const validation = validateExam(body);
-
-        if (!validation.valid) {
-          return error(validation.message, 400);
-        }
-
-        const store = await readExams(env);
-
-        const exam = {
-          id: crypto.randomUUID(),
-          title: body.title.trim(),
-          description: body.description || "",
-          questions: body.questions.map(question => ({
-            id: question.id || crypto.randomUUID(),
-            text: question.text.trim(),
-            options: question.options,
-            answer: question.answer
-          })),
-          published: false,
-          createdAt: new Date().toISOString()
-        };
-
-        store.exams.unshift(exam);
-        await saveStore(env, FILES.exams, store);
-
-        return json({
-          success: true,
-          message: "آزمون اضافه شد.",
-          exam
-        });
-      }
-
-      // انتشار، لغو انتشار یا حذف آزمون
-      const adminExamMatch = path.match(
-        /^\/admin\/exams\/([a-zA-Z0-9_-]+)$/
-      );
-
-      if (adminExamMatch) {
-        const id = adminExamMatch[1];
-        const store = await readExams(env);
-        const index = store.exams.findIndex(item => item.id === id);
-
-        if (index === -1) {
-          return error("آزمون پیدا نشد.", 404);
-        }
-
-        if (method === "PATCH") {
-          const body = await getBody(request);
-
-          if (typeof body.published !== "boolean") {
-            return error("وضعیت انتشار معتبر نیست.", 400);
-          }
-
-          store.exams[index].published = body.published;
-          await saveStore(env, FILES.exams, store);
-
-          return json({
-            success: true,
-            message: body.published
-              ? "آزمون منتشر شد."
-              : "انتشار آزمون لغو شد."
-          });
-        }
-
-        if (method === "DELETE") {
-          store.exams.splice(index, 1);
-          store.results = store.results.filter(
-            result => result.examId !== id
-          );
-
-          await saveStore(env, FILES.exams, store);
-
-          return json({
-            success: true,
-            message: "آزمون حذف شد."
-          });
-        }
-      }
-
-      // مشاهده نتایج آزمون‌ها در پنل مدیر
-      if (path === "/admin/results" && method === "GET") {
-        const store = await readExams(env);
-
-        return json({
-          success: true,
-          results: store.results || []
-        });
-      }
-
-      return error("مسیر موردنظر پیدا نشد.", 404);
-
-    } catch (err) {
-      return error(
-        err.message || "خطای داخلی سرور رخ داد.",
-        500
-      );
+    } catch (error) {
+      showMessage(error.message, "error", "studentLoginStatus");
+    } finally {
+      setLoading("studentLoginBtn", false);
     }
   }
-};
 
-// =====================================
-// توابع عمومی
-// =====================================
+  // =====================================
+  // تمرین‌های دانش‌آموز
+  // =====================================
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      ...corsHeaders,
-      "Content-Type": "application/json; charset=utf-8"
+  async function loadExercisesForStudent() {
+    setLoadingText("exerciseLoading", true);
+
+    try {
+      const data = await api("/exercises");
+
+      exercises = data.exercises || [];
+
+      if (!data.hasExercises || exercises.length === 0) {
+        document.getElementById("exerciseList").innerHTML = `
+          <div class="empty">
+            <span class="heart">💛</span>
+            فعلاً تمرینی نداریم؛ بعداً بیا عزیز دل ❤️
+          </div>
+        `;
+
+        document.getElementById("saveArea").classList.add("hidden");
+        updateProgressStats();
+        return;
+      }
+
+      renderExercises();
+      updateProgressStats();
+
+    } catch (error) {
+      document.getElementById("exerciseList").innerHTML = `
+        <div class="message error">${escapeHTML(error.message)}</div>
+      `;
+    } finally {
+      setLoadingText("exerciseLoading", false);
     }
-  });
-}
-
-function error(message, status = 400) {
-  return json({
-    success: false,
-    error: message
-  }, status);
-}
-
-async function getBody(request) {
-  try {
-    return await request.json();
-  } catch {
-    throw new Error("بدنه درخواست JSON معتبر نیست.");
-  }
-}
-
-function normalizeCode(code) {
-  return typeof code === "string"
-    ? code.trim().toLowerCase()
-    : "";
-}
-
-function validCode(code) {
-  return /^[a-z0-9_-]{2,40}$/.test(code);
-}
-
-// رمزگشایی Basic Auth با پشتیبانی از حروف فارسی
-function getCredentials(request) {
-  const header = request.headers.get("Authorization");
-
-  if (!header || !header.startsWith("Basic ")) {
-    return null;
   }
 
-  try {
-    const encoded = header.slice(6);
-    const binary = atob(encoded);
-    const bytes = Uint8Array.from(
-      binary,
-      char => char.charCodeAt(0)
+  function isTaskUnlocked(exercise, taskIndex) {
+    if (taskIndex === 0) return true;
+
+    for (let i = 0; i < taskIndex; i++) {
+      if (!pendingTaskIds.has(exercise.tasks[i].id)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  function renderExercises() {
+    const container = document.getElementById("exerciseList");
+
+    container.innerHTML = exercises.map((exercise, exerciseIndex) => {
+      const tasks = exercise.tasks || [];
+
+      const done = tasks.filter(task =>
+        pendingTaskIds.has(task.id)
+      ).length;
+
+      return `
+        <div class="exercise-card">
+          <h3>
+            ${exerciseIndex + 1}. ${escapeHTML(exercise.title)}
+          </h3>
+
+          ${exercise.description
+            ? `<p class="muted">${escapeHTML(exercise.description)}</p>`
+            : ""}
+
+          <div class="muted small">
+            ${done} از ${tasks.length} فعالیت انجام شده
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"
+              style="width:${tasks.length ? done / tasks.length * 100 : 0}%">
+            </div>
+          </div>
+
+          <div style="margin-top:15px">
+            ${tasks.map((task, taskIndex) => {
+              const checked = pendingTaskIds.has(task.id);
+              const unlocked = isTaskUnlocked(exercise, taskIndex);
+
+              return `
+                <label class="task ${checked ? "done" : ""} ${!unlocked ? "locked" : ""}">
+                  <input
+                    type="checkbox"
+                    ${checked ? "checked" : ""}
+                    ${!unlocked ? "disabled" : ""}
+                    onchange="toggleTask('${escapeHTML(task.id)}', this.checked)"
+                  >
+                  <span>${escapeHTML(task.text)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    updateProgressStats();
+    updateSaveArea();
+  }
+
+  function toggleTask(taskId, checked) {
+    if (checked) {
+      pendingTaskIds.add(taskId);
+    } else {
+      pendingTaskIds.delete(taskId);
+    }
+
+    renderExercises();
+  }
+
+  function updateProgressStats() {
+    const allTasks = exercises.flatMap(exercise => exercise.tasks || []);
+    const total = allTasks.length;
+    const completed = allTasks.filter(task =>
+      pendingTaskIds.has(task.id)
+    ).length;
+
+    const percent = total
+      ? Math.round((completed / total) * 100)
+      : 0;
+
+    document.getElementById("completedStat").textContent = completed;
+    document.getElementById("totalStat").textContent = total;
+    document.getElementById("progressText").textContent = percent + " درصد";
+    document.getElementById("progressBar").style.width = percent + "%";
+  }
+
+  function updateSaveArea() {
+    const changed = !sameSets(savedTaskIds, pendingTaskIds);
+
+    document.getElementById("saveArea").classList.toggle(
+      "hidden",
+      !changed
     );
 
-    const decoded = new TextDecoder().decode(bytes);
-    const separator = decoded.indexOf(":");
+    document.getElementById("pendingText").textContent = changed
+      ? "تغییر ذخیره‌نشده داری."
+      : "همه تغییرات ثبت شده‌اند.";
+  }
 
-    if (separator === -1) return null;
+  function sameSets(first, second) {
+    if (first.size !== second.size) return false;
 
-    return {
-      username: decoded.slice(0, separator),
-      password: decoded.slice(separator + 1)
+    for (const item of first) {
+      if (!second.has(item)) return false;
+    }
+
+    return true;
+  }
+
+  async function saveProgress() {
+    if (!currentStudent) return;
+
+    setLoading("saveProgressBtn", true, "در حال ذخیره...");
+
+    try {
+      const data = await api("/progress", {
+        method: "POST",
+        body: JSON.stringify({
+          code: currentStudent.code,
+          completedTaskIds: [...pendingTaskIds]
+        })
+      });
+
+      savedTaskIds = new Set(data.completedTaskIds || pendingTaskIds);
+
+      showMessage("پیشرفتت با موفقیت ذخیره شد! 🌟", "success");
+      renderExercises();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      setLoading("saveProgressBtn", false);
+      updateSaveArea();
+    }
+  }
+
+  // =====================================
+  // پیام دانش‌آموز به معلم
+  // =====================================
+
+  async function sendStudentMessage() {
+    const message = document.getElementById("studentMessage").value.trim();
+
+    if (!message) {
+      showMessage("اول پیامت را بنویس.", "error", "messageStatus");
+      return;
+    }
+
+    setLoading("sendMessageBtn", true, "در حال ارسال...");
+
+    try {
+      await api("/messages", {
+        method: "POST",
+        body: JSON.stringify({
+          code: currentStudent.code,
+          message
+        })
+      });
+
+      document.getElementById("studentMessage").value = "";
+      showMessage("درخواستت برای معلم ارسال شد. 💌", "success", "messageStatus");
+
+    } catch (error) {
+      showMessage(error.message, "error", "messageStatus");
+    } finally {
+      setLoading("sendMessageBtn", false);
+    }
+  }
+
+  // =====================================
+  // آزمون‌های دانش‌آموز
+  // =====================================
+
+  async function loadStudentExams() {
+    const container = document.getElementById("examList");
+    container.innerHTML = `
+      <span class="loader"><span class="spinner"></span>در حال دریافت آزمون‌ها...</span>
+    `;
+
+    try {
+      const data = await api("/exams");
+
+      if (!data.exams || data.exams.length === 0) {
+        container.innerHTML = `<div class="empty">فعلاً آزمونی منتشر نشده است.</div>`;
+        return;
+      }
+
+      container.innerHTML = data.exams.map(exam => `
+        <div class="exam-card">
+          <h4>${escapeHTML(exam.title)}</h4>
+          <p class="muted small">${escapeHTML(exam.description || "")}</p>
+          <p class="muted small">${exam.questionCount} سؤال</p>
+          <button onclick="startExam('${escapeHTML(exam.id)}')">
+            شروع آزمون
+          </button>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      container.innerHTML = `
+        <div class="message error">${escapeHTML(error.message)}</div>
+      `;
+    }
+  }
+
+  async function startExam(examId) {
+    const area = document.getElementById("examArea");
+
+    area.innerHTML = `
+      <div class="panel">
+        <span class="loader"><span class="spinner"></span>در حال دریافت سؤالات...</span>
+      </div>
+    `;
+
+    try {
+      const data = await api("/exams/" + encodeURIComponent(examId));
+      currentExam = data.exam;
+
+      area.innerHTML = `
+        <div class="panel">
+          <h3>${escapeHTML(currentExam.title)}</h3>
+          <p class="muted">${escapeHTML(currentExam.description || "")}</p>
+
+          <form id="examForm">
+            ${currentExam.questions.map((question, index) => `
+              <div class="question">
+                <strong>${index + 1}. ${escapeHTML(question.text)}</strong>
+
+                ${question.options.map((option, optionIndex) => `
+                  <label class="option">
+                    <input
+                      type="radio"
+                      name="${escapeHTML(question.id)}"
+                      value="${optionIndex}"
+                      required
+                    >
+                    <span>${escapeHTML(option)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            `).join("")}
+
+            <div class="actions">
+              <button type="submit" id="submitExamBtn">
+                ثبت پاسخ‌ها
+              </button>
+              <button type="button" class="secondary"
+                onclick="document.getElementById('examArea').innerHTML=''">
+                بستن آزمون
+              </button>
+            </div>
+          </form>
+
+          <div id="examResult"></div>
+        </div>
+      `;
+
+      document.getElementById("examForm").addEventListener(
+        "submit",
+        submitExam
+      );
+
+      area.scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+      area.innerHTML = `
+        <div class="message error">${escapeHTML(error.message)}</div>
+      `;
+    }
+  }
+
+  async function submitExam(event) {
+    event.preventDefault();
+
+    if (!currentExam) return;
+
+    const form = event.target;
+    const answers = {};
+
+    for (const question of currentExam.questions) {
+      const selected = form.querySelector(
+        `input[name="${CSS.escape(question.id)}"]:checked`
+      );
+
+      if (!selected) {
+        showMessage("لطفاً به همه سؤال‌ها پاسخ بده.", "error");
+        return;
+      }
+
+      answers[question.id] = Number(selected.value);
+    }
+
+    setLoading("submitExamBtn", true, "در حال بررسی پاسخ‌ها...");
+
+    try {
+      const data = await api("/exam/submit", {
+        method: "POST",
+        body: JSON.stringify({
+          code: currentStudent.code,
+          examId: currentExam.id,
+          answers
+        })
+      });
+
+      form.innerHTML = "";
+
+      document.getElementById("examResult").innerHTML = `
+        <div class="message success">
+          <h3>آزمون با موفقیت ثبت شد! 🎉</h3>
+          <p>نمره: ${data.result.score} از ${data.result.total}</p>
+          <p>درصد: ${data.result.percentage}%</p>
+        </div>
+      `;
+
+    } catch (error) {
+      showMessage(error.message, "error");
+      setLoading("submitExamBtn", false);
+    }
+  }
+
+  // =====================================
+  // ورود مدیر
+  // =====================================
+
+  async function adminLogin() {
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (!username || !password) {
+      showMessage("نام کاربری و رمز عبور را وارد کن.", "error", "adminLoginStatus");
+      return;
+    }
+
+    adminCredentials = { username, password };
+
+    setLoading("adminLoginBtn", true, "در حال بررسی...");
+
+    try {
+      await api("/admin/login", {
+        method: "POST",
+        body: JSON.stringify({})
+      }, true);
+
+      showScreen("adminDashboard");
+      await loadStudents();
+
+    } catch (error) {
+      adminCredentials = null;
+      showMessage(error.message, "error", "adminLoginStatus");
+    } finally {
+      setLoading("adminLoginBtn", false);
+    }
+  }
+
+  // =====================================
+  // مدیریت دانش‌آموزها
+  // =====================================
+
+  async function loadStudents() {
+    setLoadingText("studentsLoading", true);
+
+    try {
+      const data = await api("/admin/students", {}, true);
+
+      const students = data.students || [];
+      const tbody = document.getElementById("studentsTable");
+
+      if (students.length === 0) {
+        tbody.innerHTML = `
+          <tr><td colspan="4">هنوز دانش‌آموزی ثبت نشده است.</td></tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = students.map(student => `
+        <tr>
+          <td>${escapeHTML(student.name)}</td>
+          <td><code>${escapeHTML(student.code)}</code></td>
+          <td>${(student.completedTaskIds || []).length}</td>
+          <td>
+            <button class="blue"
+              onclick="editStudent('${escapeHTML(student.code)}','${escapeHTML(student.name)}')">
+              ویرایش
+            </button>
+
+            <button class="warning"
+              onclick="editStudentProgress('${escapeHTML(student.code)}')">
+              پیشرفت
+            </button>
+
+            <button class="danger"
+              onclick="deleteStudent('${escapeHTML(student.code)}')">
+              حذف
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      setLoadingText("studentsLoading", false);
+    }
+  }
+
+  async function addStudent() {
+    const name = document.getElementById("newStudentName").value.trim();
+    const code = document.getElementById("newStudentCode").value.trim().toLowerCase();
+
+    if (!name || !code) {
+      showMessage("نام و کد دانش‌آموز را وارد کن.");
+      return;
+    }
+
+    setLoading("addStudentBtn", true, "در حال افزودن...");
+
+    try {
+      await api("/admin/students", {
+        method: "POST",
+        body: JSON.stringify({ name, code })
+      }, true);
+
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentCode").value = "";
+
+      showMessage("دانش‌آموز با موفقیت اضافه شد.", "success");
+      await loadStudents();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      setLoading("addStudentBtn", false);
+    }
+  }
+
+  async function editStudent(code, oldName) {
+    const name = prompt("نام جدید دانش‌آموز:", oldName);
+    if (name === null) return;
+
+    const newCode = prompt("کد جدید دانش‌آموز:", code);
+    if (newCode === null) return;
+
+    try {
+      await api("/admin/students/" + encodeURIComponent(code), {
+        method: "PATCH",
+        body: JSON.stringify({ name, code: newCode })
+      }, true);
+
+      showMessage("اطلاعات دانش‌آموز ویرایش شد.", "success");
+      await loadStudents();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    }
+  }
+
+  async function deleteStudent(code) {
+    if (!confirm("آیا از حذف این دانش‌آموز مطمئنی؟")) return;
+
+    try {
+      await api("/admin/students/" + encodeURIComponent(code), {
+        method: "DELETE"
+      }, true);
+
+      showMessage("دانش‌آموز حذف شد.", "success");
+      await loadStudents();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    }
+  }
+
+  async function editStudentProgress(code) {
+    try {
+      const data = await api(
+        "/progress?code=" + encodeURIComponent(code)
+      );
+
+      const current = (data.student.completedTaskIds || []).join(", ");
+
+      const value = prompt(
+        "شناسه تمرین‌های تکمیل‌شده را با کاما جدا کن.\nبرای خالی‌کردن، ورودی را خالی بگذار.\n\nشناسه‌های فعلی:",
+        current
+      );
+
+      if (value === null) return;
+
+      const ids = value.split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+      await api("/admin/students/" + encodeURIComponent(code) + "/progress", {
+        method: "PUT",
+        body: JSON.stringify({ completedTaskIds: ids })
+      }, true);
+
+      showMessage("پیشرفت دانش‌آموز به‌روزرسانی شد.", "success");
+      await loadStudents();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    }
+  }
+
+  // =====================================
+  // مدیریت JSON تمرین‌ها
+  // =====================================
+
+  function loadExerciseFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      document.getElementById("exerciseJson").value = reader.result;
+      showMessage("فایل JSON بارگذاری شد.", "success", "exerciseAdminStatus");
     };
-  } catch {
-    return null;
-  }
-}
 
-// =====================================
-// ارتباط با GitHub
-// =====================================
+    reader.onerror = () => {
+      showMessage("خواندن فایل ناموفق بود.", "error", "exerciseAdminStatus");
+    };
 
-function githubHeaders(env) {
-  return {
-    "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
-    "Accept": "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "AI-Learning-Tasks-Worker",
-    "Content-Type": "application/json"
-  };
-}
-
-function githubFileUrl(file) {
-  return `https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`;
-}
-
-function encodeBase64(text) {
-  const bytes = new TextEncoder().encode(text);
-  let binary = "";
-
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    reader.readAsText(file);
   }
 
-  return btoa(binary);
-}
+  async function loadExercisesForAdmin() {
+    setLoading("saveExercisesBtn", true, "در حال دریافت...");
 
-function decodeBase64(base64) {
-  const binary = atob(base64.replace(/\n/g, ""));
-  const bytes = Uint8Array.from(
-    binary,
-    char => char.charCodeAt(0)
-  );
+    try {
+      const data = await api("/admin/exercises", {}, true);
 
-  return new TextDecoder().decode(bytes);
-}
+      document.getElementById("exerciseJson").value =
+        JSON.stringify(data.data, null, 2);
 
-async function readStore(env, file, fallback) {
-  const response = await fetch(
-    `${githubFileUrl(file)}?ref=${BRANCH}`,
-    {
-      headers: githubHeaders(env)
-    }
-  );
+      showMessage("JSON فعلی دریافت شد.", "success", "exerciseAdminStatus");
 
-  if (response.status === 404) {
-    return structuredClone(fallback);
-  }
-
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error(`GitHub read failed: ${response.status} - ${details}`);
-  }
-
-  const result = await response.json();
-
-  if (!result.content) {
-    return structuredClone(fallback);
-  }
-
-  try {
-    return JSON.parse(decodeBase64(result.content));
-  } catch {
-    throw new Error(`محتوای فایل ${file} یک JSON معتبر نیست.`);
-  }
-}
-
-async function saveStore(env, file, data) {
-  const url = githubFileUrl(file);
-
-  // برای به‌روزرسانی فایل، SHA فعلی لازم است
-  const currentResponse = await fetch(
-    `${url}?ref=${BRANCH}`,
-    {
-      headers: githubHeaders(env)
-    }
-  );
-
-  let sha;
-
-  if (currentResponse.ok) {
-    const current = await currentResponse.json();
-    sha = current.sha;
-  } else if (currentResponse.status !== 404) {
-    const details = await currentResponse.text();
-    throw new Error(`GitHub read before save failed: ${currentResponse.status} - ${details}`);
-  }
-
-  const body = {
-    message: `Update ${file}`,
-    content: encodeBase64(JSON.stringify(data, null, 2)),
-    branch: BRANCH
-  };
-
-  if (sha) {
-    body.sha = sha;
-  }
-
-  const response = await fetch(url, {
-    method: "PUT",
-    headers: githubHeaders(env),
-    body: JSON.stringify(body)
-  });
-
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error(`GitHub save failed: ${response.status} - ${details}`);
-  }
-
-  return true;
-}
-
-// =====================================
-// دانش‌آموزها
-// =====================================
-
-async function readStudents(env) {
-  const store = await readStore(env, FILES.students, {
-    students: {}
-  });
-
-  if (!store.students || typeof store.students !== "object") {
-    store.students = {};
-  }
-
-  // سازگاری اولیه با داده‌های قدیمی
-  for (const student of Object.values(store.students)) {
-    if (!Array.isArray(student.completedTaskIds)) {
-      student.completedTaskIds = [];
-    }
-
-    if (!student.examResults) {
-      student.examResults = {};
+    } catch (error) {
+      showMessage(error.message, "error", "exerciseAdminStatus");
+    } finally {
+      setLoading("saveExercisesBtn", false);
     }
   }
 
-  return store;
-}
+  async function publishExercises() {
+    const text = document.getElementById("exerciseJson").value;
 
-async function saveStudents(env, store) {
-  return saveStore(env, FILES.students, store);
-}
+    let parsed;
 
-// =====================================
-// تمرین‌ها
-// =====================================
-
-function validateExercises(data) {
-  if (!data || typeof data !== "object") {
-    return { valid: false, message: "ساختار JSON تمرین‌ها معتبر نیست." };
-  }
-
-  if (typeof data.title !== "string" || !data.title.trim()) {
-    return { valid: false, message: "عنوان مجموعه تمرین‌ها الزامی است." };
-  }
-
-  if (!Array.isArray(data.exercises)) {
-    return { valid: false, message: "بخش exercises باید آرایه باشد." };
-  }
-
-  const ids = new Set();
-
-  for (const exercise of data.exercises) {
-    if (
-      !exercise ||
-      typeof exercise.id !== "string" ||
-      !exercise.id.trim() ||
-      typeof exercise.title !== "string" ||
-      !exercise.title.trim() ||
-      !Array.isArray(exercise.tasks)
-    ) {
-      return {
-        valid: false,
-        message: "ساختار یکی از تمرین‌ها معتبر نیست."
-      };
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      showMessage("ساختار JSON اشتباه است. لطفاً آن را بررسی کن.", "error", "exerciseAdminStatus");
+      return;
     }
 
-    if (ids.has(exercise.id)) {
-      return { valid: false, message: "شناسه تمرین تکراری است." };
+    if (!confirm("با انتشار این JSON، تمرین‌های قبلی جایگزین می‌شوند. ادامه می‌دهی؟")) {
+      return;
     }
 
-    ids.add(exercise.id);
+    parsed.published = true;
 
-    for (const task of exercise.tasks) {
-      if (
-        !task ||
-        typeof task.id !== "string" ||
-        !task.id.trim() ||
-        typeof task.text !== "string" ||
-        !task.text.trim()
-      ) {
-        return {
-          valid: false,
-          message: "ساختار یکی از وظایف تمرین معتبر نیست."
-        };
+    setLoading("saveExercisesBtn", true, "در حال ذخیره و انتشار...");
+
+    try {
+      await api("/admin/exercises", {
+        method: "PUT",
+        body: JSON.stringify(parsed)
+      }, true);
+
+      document.getElementById("exerciseJson").value =
+        JSON.stringify(parsed, null, 2);
+
+      showMessage("تمرین‌ها با موفقیت منتشر شدند. 🎉", "success", "exerciseAdminStatus");
+
+    } catch (error) {
+      showMessage(error.message, "error", "exerciseAdminStatus");
+    } finally {
+      setLoading("saveExercisesBtn", false);
+    }
+  }
+
+  // =====================================
+  // مدیریت آزمون‌ها
+  // =====================================
+
+  function loadExamFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      document.getElementById("examJson").value = reader.result;
+      showMessage("فایل آزمون بارگذاری شد.", "success", "examAdminStatus");
+    };
+
+    reader.onerror = () => {
+      showMessage("خواندن فایل ناموفق بود.", "error", "examAdminStatus");
+    };
+
+    reader.readAsText(file);
+  }
+
+  async function addExam() {
+    let parsed;
+
+    try {
+      parsed = JSON.parse(document.getElementById("examJson").value);
+    } catch {
+      showMessage("JSON آزمون معتبر نیست.", "error", "examAdminStatus");
+      return;
+    }
+
+    setLoading("addExamBtn", true, "در حال ثبت آزمون...");
+
+    try {
+      await api("/admin/exams", {
+        method: "POST",
+        body: JSON.stringify(parsed)
+      }, true);
+
+      document.getElementById("examJson").value = "";
+      showMessage("آزمون ثبت شد. حالا می‌توانی آن را منتشر کنی.", "success", "examAdminStatus");
+
+      await loadAdminExams();
+
+    } catch (error) {
+      showMessage(error.message, "error", "examAdminStatus");
+    } finally {
+      setLoading("addExamBtn", false);
+    }
+  }
+
+  async function loadAdminExams() {
+    const container = document.getElementById("adminExamList");
+
+    container.innerHTML = `
+      <span class="loader"><span class="spinner"></span>در حال دریافت آزمون‌ها...</span>
+    `;
+
+    try {
+      const data = await api("/admin/exams", {}, true);
+
+      if (!data.exams || data.exams.length === 0) {
+        container.innerHTML = `<div class="empty">هنوز آزمونی ثبت نشده است.</div>`;
+        return;
       }
 
-      if (ids.has(task.id)) {
-        return { valid: false, message: "شناسه تمرین یا وظیفه تکراری است." };
+      container.innerHTML = data.exams.map(exam => `
+        <div class="exam-card">
+          <h4>${escapeHTML(exam.title)}</h4>
+          <p class="muted small">${escapeHTML(exam.description || "")}</p>
+          <p>
+            <span class="badge ${exam.published ? "green" : "yellow"}">
+              ${exam.published ? "منتشر شده" : "منتشر نشده"}
+            </span>
+            <span class="badge">${exam.questions.length} سؤال</span>
+          </p>
+
+          <div class="actions">
+            <button class="${exam.published ? "warning" : ""}"
+              onclick="toggleExam('${escapeHTML(exam.id)}',${!exam.published})">
+              ${exam.published ? "لغو انتشار" : "انتشار"}
+            </button>
+
+            <button class="danger"
+              onclick="deleteExam('${escapeHTML(exam.id)}')">
+              حذف آزمون
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      container.innerHTML = `
+        <div class="message error">${escapeHTML(error.message)}</div>
+      `;
+    }
+  }
+
+  async function toggleExam(id, published) {
+    try {
+      await api("/admin/exams/" + encodeURIComponent(id), {
+        method: "PATCH",
+        body: JSON.stringify({ published })
+      }, true);
+
+      showMessage("وضعیت انتشار آزمون تغییر کرد.", "success");
+      await loadAdminExams();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    }
+  }
+
+  async function deleteExam(id) {
+    if (!confirm("آیا از حذف این آزمون مطمئنی؟")) return;
+
+    try {
+      await api("/admin/exams/" + encodeURIComponent(id), {
+        method: "DELETE"
+      }, true);
+
+      showMessage("آزمون حذف شد.", "success");
+      await loadAdminExams();
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    }
+  }
+
+  // =====================================
+  // درخواست‌های دانش‌آموزان
+  // =====================================
+
+  async function loadMessages() {
+    setLoadingText("messagesLoading", true);
+
+    const container = document.getElementById("messagesList");
+
+    try {
+      const data = await api("/admin/messages", {}, true);
+      const messages = data.messages || [];
+
+      if (messages.length === 0) {
+        container.innerHTML = `<div class="empty">هنوز درخواستی دریافت نکرده‌ای.</div>`;
+        return;
       }
 
-      ids.add(task.id);
+      container.innerHTML = messages.map(message => `
+        <div class="request-card">
+          <div class="topbar">
+            <div>
+              <strong>${escapeHTML(message.studentName)}</strong>
+              <span class="badge">${escapeHTML(message.code)}</span>
+            </div>
+
+            <span class="badge ${
+              message.status === "unread" ? "yellow" :
+              message.status === "replied" ? "green" : "blue"
+            }">
+              ${
+                message.status === "unread" ? "خوانده نشده" :
+                message.status === "replied" ? "پاسخ داده شده" : "خوانده شده"
+              }
+            </span>
+          </div>
+
+          <p>${escapeHTML(message.message)}</p>
+
+          <div class="muted small">
+            ${formatDate(message.createdAt)}
+          </div>
+
+          <div class="actions">
+            <button class="blue"
+              onclick="changeMessageStatus('${escapeHTML(message.id)}','read')">
+              خوانده شد
+            </button>
+
+            <button
+              onclick="changeMessageStatus('${escapeHTML(message.id)}','replied')">
+              پاسخ داده شد
+            </button>
+
+            <button class="danger"
+              onclick="deleteMessage('${escapeHTML(message.id)}')">
+              حذف
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+    } catch (error) {
+      container.innerHTML = `
+        <div class="message error">${escapeHTML(error.message)}</div>
+      `;
+    } finally {
+      setLoadingText("messagesLoading", false);
     }
   }
 
-  return { valid: true };
-}
+  async function changeMessageStatus(id, status) {
+    try {
+      await api("/admin/messages/" + encodeURIComponent(id), {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      }, true);
 
-function getAllTaskIds(exercises) {
-  const ids = new Set();
+      showMessage("وضعیت درخواست تغییر کرد.", "success");
+      await loadMessages();
 
-  for (const exercise of exercises) {
-    for (const task of exercise.tasks || []) {
-      ids.add(task.id);
+    } catch (error) {
+      showMessage(error.message, "error");
     }
   }
 
-  return ids;
-}
+  async function deleteMessage(id) {
+    if (!confirm("این درخواست حذف شود؟")) return;
 
-// =====================================
-// آزمون‌ها
-// =====================================
+    try {
+      await api("/admin/messages/" + encodeURIComponent(id), {
+        method: "DELETE"
+      }, true);
 
-async function readExams(env) {
-  const store = await readStore(env, FILES.exams, {
-    exams: [],
-    results: []
-  });
+      showMessage("درخواست حذف شد.", "success");
+      await loadMessages();
 
-  if (!Array.isArray(store.exams)) store.exams = [];
-  if (!Array.isArray(store.results)) store.results = [];
-
-  return store;
-}
-
-function validateExam(data) {
-  if (!data || typeof data !== "object") {
-    return { valid: false, message: "ساختار آزمون معتبر نیست." };
-  }
-
-  if (typeof data.title !== "string" || !data.title.trim()) {
-    return { valid: false, message: "عنوان آزمون الزامی است." };
-  }
-
-  if (!Array.isArray(data.questions) || data.questions.length === 0) {
-    return { valid: false, message: "آزمون باید حداقل یک سؤال داشته باشد." };
-  }
-
-  for (const question of data.questions) {
-    if (
-      !question ||
-      typeof question.text !== "string" ||
-      !question.text.trim() ||
-      !Array.isArray(question.options) ||
-      question.options.length < 2 ||
-      question.options.some(
-        option => typeof option !== "string" || !option.trim()
-      ) ||
-      !Number.isInteger(question.answer) ||
-      question.answer < 0 ||
-      question.answer >= question.options.length
-    ) {
-      return {
-        valid: false,
-        message: "ساختار یکی از سؤال‌ها یا پاسخ صحیح آن معتبر نیست."
-      };
+    } catch (error) {
+      showMessage(error.message, "error");
     }
   }
 
-  return { valid: true };
-}
+  // =====================================
+  // نتایج آزمون‌ها
+  // =====================================
+
+  async function loadResults() {
+    setLoadingText("resultsLoading", true);
+
+    try {
+      const data = await api("/admin/results", {}, true);
+      const results = data.results || [];
+      const tbody = document.getElementById("resultsTable");
+
+      if (results.length === 0) {
+        tbody.innerHTML = `
+          <tr><td colspan="5">هنوز نتیجه‌ای ثبت نشده است.</td></tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = results.map(result => `
+        <tr>
+          <td>${escapeHTML(result.studentName)}</td>
+          <td>${escapeHTML(result.examTitle)}</td>
+          <td>${result.score} از ${result.total}</td>
+          <td>${result.percentage}%</td>
+          <td>${formatDate(result.submittedAt)}</td>
+        </tr>
+      `).join("");
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      setLoadingText("resultsLoading", false);
+    }
+  }
+
+  function formatDate(date) {
+    if (!date) return "-";
+
+    try {
+      return new Date(date).toLocaleString("fa-IR");
+    } catch {
+      return date;
+    }
+  }
+</script>
+
+</body>
+</html>
