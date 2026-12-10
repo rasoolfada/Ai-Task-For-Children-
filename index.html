@@ -1,54 +1,615 @@
-<!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Learning Path</title>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Path</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--border:#30363d;--txt:#e6edf3;--muted:#8b949e;--green:#3fb950;--bright:#56d364;--blue:#2f81f7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18304b55,transparent 48%),var(--bg);color:var(--txt);font:15px/1.8 Tahoma,"Segoe UI",sans-serif}.wrap{width:min(900px,calc(100% - 28px));margin:35px auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:bold;display:flex;gap:11px;align-items:center}.logo{background:var(--panel);border:1px solid var(--border);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;color:var(--bright);font-size:21px}.repo{direction:ltr;color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 15px 50px #0004}.hero{padding:24px 27px;border-bottom:1px solid var(--border)}.eyebrow{color:var(--bright);font-size:11px;font-weight:bold}h1{font-size:26px;margin:3px 0}.sub{color:var(--muted);margin:0;font-size:13px}.content{padding:25px 27px}.intro{max-width:500px;margin:5px auto;text-align:center}.intro h2{margin:0 0 4px}.intro p{color:var(--muted);font-size:13px;margin:0 0 15px}input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--txt);font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2f81f722}button{border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}.primary{background:#238636;color:white;margin-top:12px}.primary:hover{background:#2ea043}.secondary{background:#21262d;border:1px solid var(--border);color:var(--txt)}.hidden{display:none!important}.err{color:#f85149;font-size:12px;min-height:20px;margin-top:5px}.progresshead{display:flex;justify-content:space-between;font-weight:bold;font-size:13px;margin-bottom:8px}.count{color:var(--muted);direction:ltr}.progress{height:8px;background:#30363d;border-radius:30px;overflow:hidden;margin-bottom:25px}.fill{height:100%;width:0;background:linear-gradient(90deg,#238636,var(--bright));transition:width .25s}.task{display:grid;grid-template-columns:30px 1fr;gap:12px;padding-bottom:19px;position:relative}.rail{display:flex;justify-content:center;position:relative}.rail:after{content:"";position:absolute;top:26px;bottom:-1px;width:3px;background:#30363d;border-radius:9px;transition:.2s}.task:last-child .rail:after{display:none}.task.done .rail:after{background:var(--bright);box-shadow:0 0 8px #56d364,0 0 17px #56d36466}.node{z-index:1;width:25px;height:25px;border:2px solid #484f58;background:var(--panel);border-radius:50%;display:grid;place-items:center;font-size:12px}.task.done .node{background:var(--bright);border-color:var(--bright);color:#0d1117;box-shadow:0 0 12px #56d36466}.card{border:1px solid var(--border);border-radius:10px;padding:11px 14px;transition:.2s}.task.current .card{border-color:#3d6fae;background:#171f2b}.task.done .card{border-color:#285b37}.task.locked .card{opacity:.45}.taskhead{display:flex;gap:11px;align-items:flex-start}.check{accent-color:var(--green);width:18px;height:18px;margin:5px 0 0;flex-shrink:0;cursor:pointer}.check:disabled{cursor:not-allowed}.section{font-size:11px;color:#79c0ff;font-weight:bold}.tasktitle{font-weight:bold;font-size:13px}.desc{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}.hint{font-size:12px;color:var(--muted)}.success{text-align:center;border:1px solid #285b37;background:#23863616;border-radius:12px;padding:25px}.success .big{font-size:44px;color:var(--bright)}.success h2{margin:0}.success p{color:var(--muted);font-size:13px}.success button{margin-top:8px}
-@media(max-width:600px){.wrap{margin:15px auto}.hero,.content{padding:18px 15px}.repo{display:none}.actions{align-items:stretch;flex-direction:column}.actions button{width:100%}h1{font-size:21px}}
-</style></head><body><main class="wrap">
-<div class="top"><div class="brand"><div class="logo">✓</div>AI Learning Path</div><div class="repo">student-tasks / practice-tracker</div></div>
-<section class="panel"><header class="hero"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>مسیر انجام تمرین‌های هوش مصنوعی</h1><p class="sub">تسک‌ها را به‌ترتیب انجام بده و با هر تیک، یک قدم جلوتر برو.</p></header><div class="content">
-<section id="namescreen" class="intro"><h2>اول اسمت رو وارد کن 👋</h2><p>بعد از شروع، تسک‌ها یکی‌یکی در دسترس قرار می‌گیرند.</p><input id="name" type="text" maxlength="60" placeholder="نام و نام خانوادگی"><button id="start" class="primary">شروع تمرین‌ها ←</button><div id="error" class="err"></div></section>
-<section id="work" class="hidden"><div class="progresshead"><span id="welcome"></span><span class="count" id="count">0 / 20</span></div><div class="progress"><div class="fill" id="fill"></div></div><div id="tasks"></div><div class="actions"><span class="hint">برای فعال شدن هر تسک، تسک قبلی را کامل کن.</span><button id="reset" class="secondary">شروع دوباره</button></div></section>
-<section id="success" class="hidden success"><div class="big">✓</div><h2>آفرین <span id="finalname"></span>! 🎉</h2><p>تمام تسک‌ها را با موفقیت انجام دادی. عالی بود!</p><button id="again" class="secondary">بازگشت به شروع</button></section>
-</div></section></main>
-<script>
-const tasks=[
-["تمرین ۱ · معلم خصوصی","برای هوش مصنوعی نقش معلم تعیین کن.","از آن بخواه مفهوم هوش مصنوعی و یادگیری ماشین را آموزش دهد."],
-["تمرین ۱ · معلم خصوصی","سطح مخاطب و هدف توضیح را مشخص کن.","مثلاً توضیح ساده و قابل‌فهم برای یک دانش‌آموز."],
-["تمرین ۱ · معلم خصوصی","تفاوت هوش مصنوعی و یادگیری ماشین را در جدول بخواه.","از هوش مصنوعی بخواه تفاوت‌ها را مرتب و مقایسه‌ای بنویسد."],
-["تمرین ۱ · معلم خصوصی","با یک پرامپت جدید، پاسخ را بهتر کن.","درخواستت را دقیق‌تر کن و نتیجه جدید را بررسی کن."],
-["تمرین ۱ · معلم خصوصی","۵ سؤال چهارگزینه‌ای از مطالب بساز.","سؤال‌ها باید از توضیحات همین تمرین باشند."],
-["تمرین ۲ · بسته آموزشی","یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی پیدا کن.","متن را به هوش مصنوعی بده تا بر اساس آن کار کند."],
-["تمرین ۲ · بسته آموزشی","متن را در ۱۰ نکته مهم خلاصه کن.","نکته‌ها باید مهم و قابل‌مرور باشند."],
-["تمرین ۲ · بسته آموزشی","۱۰ سؤال چهارگزینه‌ای همراه پاسخ بساز.","سؤال‌ها و جواب‌ها باید از متن ارسالی استخراج شوند."],
-["تمرین ۲ · بسته آموزشی","۵ فلش‌کارت برای مرور تهیه کن.","هر فلش‌کارت شامل پرسش و پاسخ کوتاه باشد."],
-["تمرین ۲ · بسته آموزشی","۳ برداشت نادرست احتمالی را مشخص کن.","تأکید کن همه پاسخ‌ها فقط بر اساس متن ارسالی باشند."],
-["تمرین ۳ · برنامه مطالعاتی","اطلاعات درس‌ها و زمانت را به هوش مصنوعی بده.","ریاضی ۴ فصل، علوم ۳ فصل، زبان ۲ درس؛ روزانه حداکثر ۲ ساعت. ریاضی دشوارتر است."],
-["تمرین ۳ · برنامه مطالعاتی","یک برنامه مطالعاتی ۵ روزه دریافت کن.","برنامه باید همه مباحث را پوشش دهد."],
-["تمرین ۳ · برنامه مطالعاتی","زمان استراحت و مرور را مشخص کن.","بین بخش‌های مطالعه زمان استراحت در نظر بگیر."],
-["تمرین ۳ · برنامه مطالعاتی","اعلام کن روز سوم فقط یک ساعت فرصت داری.","از هوش مصنوعی بخواه محدودیت جدید را در نظر بگیرد."],
-["تمرین ۳ · برنامه مطالعاتی","برنامه را بدون حذف مباحث اصلاح کن.","برای مرور بهتر هر درس هم روش پیشنهادی بگیر."],
-["تمرین ۴ · پژوهشگر هوشمند","موضوع تحقیق را مطرح کن.","«انرژی خورشیدی بهتر است یا انرژی بادی؟»"],
-["تمرین ۴ · پژوهشگر هوشمند","۵ سؤال مهم برای شروع تحقیق طراحی کن.","سؤال‌ها باید به بررسی دقیق موضوع کمک کنند."],
-["تمرین ۴ · پژوهشگر هوشمند","دو نوع انرژی را مقایسه کن.","هزینه، مزایا، محدودیت‌ها و کاربردها را بررسی کن."],
-["تمرین ۴ · پژوهشگر هوشمند","۳ منبع معرفی کن و یک پاراگراف انگلیسی را ترجمه کن.","۵ واژه مهم پاراگراف را هم توضیح بده."],
-["تمرین ۴ · پژوهشگر هوشمند","نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویس و منابع را بررسی کن.","اعتبار منابع و درستی اطلاعات را بررسی کن."]
-];
-let student="",done=new Set(),saved=false;
-const $=id=>document.getElementById(id);
-$("start").onclick=()=>{student=$("name").value.trim();if(!student){$("error").textContent="لطفاً نامت را وارد کن.";return}done.clear();saved=false;$("error").textContent="";$("welcome").textContent="مسیر تمرین "+student;$("namescreen").classList.add("hidden");$("work").classList.remove("hidden");render()};
-$("name").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click()});
-$("reset").onclick=()=>{if(confirm("همه تیک‌ها پاک شوند و از اول شروع کنی؟")){done.clear();render()}};
-$("again").onclick=()=>{$("success").classList.add("hidden");$("namescreen").classList.remove("hidden");$("name").value="";student="";done.clear();saved=false};
-function render(){
-$("count").textContent=`${done.size} / ${tasks.length}`;$("fill").style.width=(done.size/tasks.length*100)+"%";const root=$("tasks");root.innerHTML="";
-tasks.forEach((t,i)=>{const checked=done.has(i),unlocked=i===0||done.has(i-1),row=document.createElement("div");row.className="task "+(checked?"done ":unlocked?"current ":"locked");
-const rail=document.createElement("div");rail.className="rail";const node=document.createElement("div");node.className="node";node.textContent=checked?"✓":i+1;rail.append(node);
-const card=document.createElement("div");card.className="card";const head=document.createElement("div");head.className="taskhead";const cb=document.createElement("input");cb.type="checkbox";cb.className="check";cb.checked=checked;cb.disabled=!unlocked||checked;
-const body=document.createElement("div"),sec=document.createElement("div"),title=document.createElement("div"),desc=document.createElement("div");sec.className="section";sec.textContent=t[0];title.className="tasktitle";title.textContent=(i+1)+". "+t[1];desc.className="desc";desc.textContent=t[2];body.append(sec,title,desc);head.append(cb,body);card.append(head);row.append(rail,card);root.append(row);
-cb.onchange=()=>{if(cb.checked&&unlocked){done.add(i);render();if(done.size===tasks.length)finish()}};
-});
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --blue: #2f81f7;
 }
-async function finish(){if(saved)return;saved=true;$("work").classList.add("hidden");$("success").classList.remove("hidden");$("finalname").textContent=student;
-try{const r=await fetch("/api/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:student,completed:true})});if(!r.ok)throw Error();}catch{$("success").querySelector("p").textContent="آفرین! همه تسک‌ها تمام شد؛ اما ذخیره اطلاعات انجام نشد. سرور را بررسی کن."}}
-</script></body></html>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: var(--bg);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--blue);
+}
+
+button {
+  background: #238636;
+  color: white;
+  border: 1px solid #2ea043;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #2ea043;
+}
+
+.start-btn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.progress {
+  height: 8px;
+  background: #30363d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width .3s;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  padding-bottom: 25px;
+  position: relative;
+}
+
+.task:last-child {
+  padding-bottom: 0;
+}
+
+.rail {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.rail::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: -1px;
+  width: 3px;
+  background: #30363d;
+  border-radius: 5px;
+  transition: .3s;
+}
+
+.task:last-child .rail::after {
+  display: none;
+}
+
+.task.completed .rail::after {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green), 0 0 17px #3fb95088;
+}
+
+.node {
+  width: 23px;
+  height: 23px;
+  border: 2px solid #6e7681;
+  border-radius: 50%;
+  background: var(--panel);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: transparent;
+  transition: .3s;
+}
+
+.task.completed .node {
+  background: var(--green);
+  border-color: var(--green);
+  color: #0d1117;
+}
+
+.task-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  transition: .2s;
+}
+
+.task.active .task-card {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px #2f81f733;
+}
+
+.task.locked .task-card {
+  opacity: .4;
+}
+
+.task-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.task-desc {
+  color: #b1bac4;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.task-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.task.completed .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task.completed .task-desc {
+  color: #7d8590;
+}
+
+.finish {
+  text-align: center;
+  background: #12251a;
+  border: 1px solid #238636;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.finish h2 {
+  color: var(--green);
+}
+
+.finish p {
+  line-height: 2;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.secondary {
+  background: #21262d;
+  border-color: var(--border);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">⌘</div>
+  <h1>مسیر یادگیری هوش مصنوعی</h1>
+  <p class="subtitle">
+    چهار مأموریت عملی؛ قدم‌به‌قدم پیش برو و مهارتت را کامل کن.
+  </p>
+</header>
+
+<section class="panel" id="welcome">
+
+  <label for="studentName">
+    قبل از شروع، نام و نام خانوادگی‌ات را وارد کن:
+  </label>
+
+  <input
+    type="text"
+    id="studentName"
+    placeholder="مثلاً: علی رضایی"
+    maxlength="70"
+  >
+
+  <button class="start-btn" onclick="startTasks()">
+    شروع تمرین‌ها ←
+  </button>
+
+  <p class="note">
+    برای رفتن به مرحله بعد، باید تسک قبلی را کامل کنی.
+  </p>
+
+</section>
+
+<section class="panel hidden" id="workspace">
+
+  <div class="topbar">
+    <span id="studentLabel"></span>
+    <span id="progressText">۰ از ۲۰ تسک</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <ol class="task-list" id="taskList"></ol>
+
+  <div class="finish hidden" id="finish">
+    <h2>🎉 آفرین! تمام تسک‌ها را انجام دادی.</h2>
+    <p id="finishMessage"></p>
+    <p>
+      با پشتکار و دقت، مسیر یادگیری را کامل کردی. موفق باشی! 🌟
+    </p>
+
+    <div class="actions">
+      <button onclick="downloadJSON()">
+        دریافت فایل نتایج JSON
+      </button>
+
+      <button class="secondary" onclick="location.reload()">
+        شروع دوباره
+      </button>
+    </div>
+  </div>
+
+  <p class="note">
+    وضعیت تمرین‌ها در مرورگر ذخیره می‌شود.
+  </p>
+
+</section>
+
+</div>
+
+<script>
+const tasks = [
+  {
+    title: "تمرین ۱: هوش مصنوعی به‌عنوان معلم خصوصی",
+    description: "از هوش مصنوعی بخواه نقش یک معلم را داشته باشد و مفهوم هوش مصنوعی و یادگیری ماشین را به زبان ساده توضیح دهد.",
+    steps: [
+      "برای هوش مصنوعی نقش معلم تعیین کن.",
+      "سطح مخاطب و هدف توضیح را مشخص کن.",
+      "تفاوت هوش مصنوعی و یادگیری ماشین را در قالب جدول بخواه.",
+      "با یک پرامپت جدید، پاسخ اولیه را بهتر کن.",
+      "در پایان، ۵ سؤال چهارگزینه‌ای از مطالب بساز."
+    ]
+  },
+  {
+    title: "تمرین ۲: ساخت بسته آموزشی از یک متن",
+    description: "یک متن حداقل ۴۰۰ کلمه‌ای درباره منظومه شمسی به هوش مصنوعی بده و از آن محتوای آموزشی بساز.",
+    steps: [
+      "متن را در ۱۰ نکته مهم خلاصه کن.",
+      "۱۰ سؤال چهارگزینه‌ای همراه پاسخ بساز.",
+      "۵ فلش‌کارت برای مرور تهیه کن.",
+      "سه برداشت نادرست احتمالی را مشخص کن.",
+      "تأکید کن پاسخ‌ها فقط بر اساس متن ارسالی باشند."
+    ]
+  },
+  {
+    title: "تمرین ۳: برنامه‌ریزی مطالعاتی با هوش مصنوعی",
+    description: "برای دانش‌آموزی با ۵ روز فرصت برنامه‌ریزی کن: ریاضی ۴ فصل، علوم ۳ فصل و زبان انگلیسی ۲ درس. روزانه حداکثر ۲ ساعت فرصت دارد و ریاضی برایش دشوارتر است.",
+    steps: [
+      "یک برنامه مطالعاتی ۵ روزه دریافت کن.",
+      "زمان استراحت و مرور را در برنامه قرار بده.",
+      "اعلام کن روز سوم فقط یک ساعت فرصت داری.",
+      "بخواه برنامه را بدون حذف مباحث اصلاح کند.",
+      "برای مرور بهتر هر درس، روش پیشنهادی دریافت کن."
+    ]
+  },
+  {
+    title: "تمرین ۴: خبرنگار و پژوهشگر هوشمند",
+    description: "موضوع تحقیق: انرژی خورشیدی بهتر است یا انرژی بادی؟ از هوش مصنوعی برای تحقیق، مقایسه و جمع‌بندی استفاده کن.",
+    steps: [
+      "پنج سؤال مهم برای شروع تحقیق طراحی کن.",
+      "دو نوع انرژی را از نظر هزینه، مزایا، محدودیت‌ها و کاربرد مقایسه کن.",
+      "سه منبع برای مطالعه بیشتر معرفی کن.",
+      "یک پاراگراف انگلیسی مرتبط را ترجمه و ۵ واژه مهم آن را توضیح بده.",
+      "یک نتیجه‌گیری حدود ۱۵۰ کلمه‌ای بنویس و اعتبار منابع را بررسی کن."
+    ]
+  }
+];
+
+let student = "";
+let completed = new Set();
+
+function startTasks() {
+  const nameInput = document.getElementById("studentName");
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    alert("لطفاً ابتدا نام خود را وارد کن.");
+    nameInput.focus();
+    return;
+  }
+
+  student = name;
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("workspace").classList.remove("hidden");
+  document.getElementById("studentLabel").textContent = "👤 " + student;
+
+  renderTasks();
+  updateProgress();
+}
+
+function getAllTasks() {
+  const all = [];
+
+  tasks.forEach((group, groupIndex) => {
+    group.steps.forEach((step, stepIndex) => {
+      all.push({
+        id: groupIndex * 5 + stepIndex,
+        title: group.title,
+        description: step
+      });
+    });
+  });
+
+  return all;
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  const allTasks = getAllTasks();
+
+  list.innerHTML = "";
+
+  allTasks.forEach((task, index) => {
+    const isCompleted = completed.has(index);
+    const isUnlocked = index === 0 || completed.has(index - 1);
+
+    const li = document.createElement("li");
+
+    li.className = "task";
+
+    if (isCompleted) li.classList.add("completed");
+    if (!isUnlocked) li.classList.add("locked");
+    if (isUnlocked && !isCompleted) li.classList.add("active");
+
+    const rail = document.createElement("div");
+    rail.className = "rail";
+
+    const node = document.createElement("div");
+    node.className = "node";
+    node.textContent = isCompleted ? "✓" : "";
+
+    rail.appendChild(node);
+
+    const card = document.createElement("div");
+    card.className = "task-card";
+
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = task.title;
+
+    const desc = document.createElement("div");
+    desc.className = "task-desc";
+
+    const taskNumber = document.createElement("strong");
+    taskNumber.textContent = "تسک " + (index + 1) + ": ";
+
+    desc.appendChild(taskNumber);
+    desc.appendChild(document.createTextNode(task.description));
+
+    const label = document.createElement("label");
+    label.className = "task-check";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = isCompleted;
+    checkbox.disabled = !isUnlocked || isCompleted;
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        completed.add(index);
+        saveProgress();
+        renderTasks();
+        updateProgress();
+      }
+    });
+
+    const labelText = document.createElement("span");
+    labelText.textContent = isCompleted
+      ? "این تسک انجام شده است"
+      : "این تسک را انجام دادم";
+
+    label.appendChild(checkbox);
+    label.appendChild(labelText);
+
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(label);
+
+    li.appendChild(rail);
+    li.appendChild(card);
+
+    list.appendChild(li);
+  });
+}
+
+function updateProgress() {
+  const total = getAllTasks().length;
+  const done = completed.size;
+  const percent = (done / total) * 100;
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    done + " از " + total + " تسک انجام شده";
+
+  if (done === total) {
+    document.getElementById("finish").classList.remove("hidden");
+    document.getElementById("finishMessage").textContent =
+      "تبریک " + student + "! تمام تمرین‌ها را با موفقیت به پایان رساندی.";
+    saveCompletion();
+  }
+}
+
+function saveProgress() {
+  const data = {
+    student: student,
+    completedTasks: [...completed],
+    lastUpdated: new Date().toISOString()
+  };
+
+  localStorage.setItem("aiTaskProgress", JSON.stringify(data));
+}
+
+function saveCompletion() {
+  const records = JSON.parse(
+    localStorage.getItem("aiTaskCompletions") || "[]"
+  );
+
+  const alreadySaved = records.some(
+    record => record.name === student
+  );
+
+  if (!alreadySaved) {
+    records.push({
+      name: student,
+      completed: true,
+      completedAt: new Date().toISOString()
+    });
+
+    localStorage.setItem(
+      "aiTaskCompletions",
+      JSON.stringify(records)
+    );
+  }
+}
+
+function downloadJSON() {
+  const records = JSON.parse(
+    localStorage.getItem("aiTaskCompletions") || "[]"
+  );
+
+  const file = new Blob(
+    [JSON.stringify(records, null, 2)],
+    { type: "application/json;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "students-completions.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
