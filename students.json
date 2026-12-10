@@ -3,11 +3,12 @@
     "khaled": {
       "name": "خالد",
       "completedTasks": [
-        0
+        0,
+        1
       ],
-      "progress": 5,
+      "progress": 10,
       "finishedAt": null,
-      "updatedAt": "2026-12-10T03:01:25.337Z"
+      "updatedAt": "2026-12-10T03:01:27.253Z"
     }
   }
 }
