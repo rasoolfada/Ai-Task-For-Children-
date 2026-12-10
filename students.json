@@ -18,11 +18,12 @@
     "reza": {
       "name": "رضا",
       "completedTasks": [
-        0
+        0,
+        1
       ],
-      "progress": 5,
+      "progress": 10,
       "finishedAt": null,
-      "updatedAt": "2026-12-10T03:04:23.234Z"
+      "updatedAt": "2026-12-10T03:04:25.359Z"
     }
   }
 }
