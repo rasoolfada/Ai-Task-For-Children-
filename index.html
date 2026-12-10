@@ -20,6 +20,115 @@
   --purple:#a371f7;
   --red:#f85149;
 }
+
+  /* Loading Screen */
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #0d1117;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loadingScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 25px;
+  animation: loaderEnter 1s ease;
+}
+
+.loader-logo {
+  width: 75px;
+  height: 75px;
+  background: #238636;
+  color: white;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  box-shadow: 0 0 35px #23863655;
+  animation: logoPulse 2s infinite ease-in-out;
+}
+
+.loader-spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #30363d;
+  border-top-color: #3fb950;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loader-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #e6edf3;
+}
+
+.loader-description {
+  max-width: 380px;
+  color: #8b949e;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.loader-description strong {
+  color: #3fb950;
+}
+
+.loader-footer {
+  color: #484f58;
+  font-size: 11px;
+  direction: ltr;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logoPulse {
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px #23863688;
+  }
+}
+
+@keyframes loaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loadingScreen,
+  .loader-content,
+  .loader-logo,
+  .loader-spinner {
+    animation: none;
+    transition: none;
+  }
+}
+  
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
@@ -268,6 +377,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <footer>AI Learning Tasks · پروژه تمرین عملی هوش مصنوعی</footer>
 
 <script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document
+      .getElementById("loadingScreen")
+      .classList.add("hide");
+  }, 1800);
+});
+  
 const API_URL = "https://snowy-sound-4768.rasoolfadakar1382.workers.dev";
 
 const STUDENTS = {
@@ -635,5 +752,27 @@ $("adminPass").addEventListener("keydown", event => {
   if (event.key === "Enter") teacherLogin();
 });
 </script>
-</body>
+<div id="loadingScreen">
+  <div class="loader-content">
+
+    <div class="loader-logo">AI</div>
+
+    <div class="loader-title">
+      AI Learning Tasks
+    </div>
+
+    <div class="loader-spinner"></div>
+
+    <div class="loader-description">
+      تمام حقوق مادی و معنوی این اثر متعلق به
+      <strong>محمد رسول فداکار</strong>
+      است.
+    </div>
+
+    <div class="loader-footer">
+      © 2026 Muhammad Rasoul Fadakar
+    </div>
+
+  </div>
+</div>
 </html>
