@@ -51,8 +51,10 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:22:48.220Z",
-      "updatedAt": "2026-12-10T03:22:48.220Z",
-      "completedTaskIds": [],
+      "updatedAt": "2026-12-13T05:00:06.673Z",
+      "completedTaskIds": [
+        "s4-task-01"
+      ],
       "examResults": {}
     },
     "reza007": {
