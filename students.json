@@ -51,7 +51,7 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:22:48.220Z",
-      "updatedAt": "2026-12-13T05:36:46.975Z",
+      "updatedAt": "2026-12-13T05:37:50.423Z",
       "completedTaskIds": [
         "s4-task-01",
         "s4-task-02",
@@ -61,7 +61,8 @@
         "s4-task-06",
         "s4-task-07",
         "s4-task-08",
-        "s4-task-09"
+        "s4-task-09",
+        "s4-task-10"
       ],
       "examResults": {}
     },
