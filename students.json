@@ -72,8 +72,11 @@
       "progress": 0,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:23:28.282Z",
-      "updatedAt": "2026-12-10T04:59:27.649Z",
-      "completedTaskIds": [],
+      "updatedAt": "2026-12-13T12:45:31.245Z",
+      "completedTaskIds": [
+        "s4-task-01",
+        "s4-task-02"
+      ],
       "examResults": {}
     }
   }
