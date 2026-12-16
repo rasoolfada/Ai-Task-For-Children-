@@ -17,15 +17,8 @@
       "progress": 50,
       "finishedAt": null,
       "createdAt": "2026-12-10T03:21:45.268Z",
-      "updatedAt": "2026-12-16T06:11:52.507Z",
-      "completedTaskIds": [
-        "s4-task-02",
-        "s4-task-03",
-        "s4-task-04",
-        "s4-task-05",
-        "s4-task-06",
-        "s4-task-07"
-      ],
+      "updatedAt": "2026-12-16T06:12:19.388Z",
+      "completedTaskIds": [],
       "examResults": {}
     },
     "khaled007": {
